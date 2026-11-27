@@ -39,10 +39,10 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Ping<span>balls</span>.com</a>
-      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="colors.html" class="active">Colors &amp; Values</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -70,7 +70,7 @@
       </div>
 
       <div class="table-controls">
-        <input type="text" id="searchInput" placeholder="Search by color description..." aria-label="Search by color description">
+        <input type="text" id="searchInput" placeholder="Search by color or catalog number..." aria-label="Search by color or catalog number">
         <select id="rarityFilter" aria-label="Filter by rarity">
           <option value="">All Rarities</option>
           <option value="1">Rarity 1 &mdash; Very Common</option>
@@ -87,352 +87,353 @@
       </div>
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <p id="resultCount" style="color: var(--text-muted); font-size: 0.875rem; margin: 0;"></p>
-        <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0;">3/27/2026 Rev 21</p>
+        <p id="resultCount" aria-live="polite" style="color: var(--text-muted); font-size: 0.875rem; margin: 0;"></p>
+        <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0;">11/27/2026 Rev 22</p>
       </div>
 
       <div class="table-wrapper">
         <table class="values-table" id="colorsTable">
+          <caption><span class="visually-hidden">Ping golf ball color combinations with rarity rating and market value</span></caption>
           <thead>
             <tr>
-              <th class="sortable" data-col="0" data-type="catalog"># <span class="sort-arrow"></span></th>
-              <th>Photo</th>
-              <th class="sortable" data-col="2" data-type="text">Color Description <span class="sort-arrow"></span></th>
-              <th class="sortable" data-col="3" data-type="rarity">Rarity (1-10) <span class="sort-arrow"></span></th>
-              <th class="sortable" data-col="4" data-type="value">Value ($) <span class="sort-arrow"></span></th>
+              <th class="sortable" data-col="0" data-type="catalog"><button type="button" class="sort-btn" aria-label="Catalog number">#<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><span class="th-photo">Photo</span></th>
+              <th class="sortable" data-col="2" data-type="text"><button type="button" class="sort-btn">Color Description<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th class="sortable" data-col="3" data-type="rarity"><button type="button" class="sort-btn">Rarity<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th class="sortable" data-col="4" data-type="value"><button type="button" class="sort-btn">Value<span class="sort-arrow" aria-hidden="true"></span></button></th>
             </tr>
           </thead>
           <tbody>
-            <tr data-rarity="2"><td>1</td><td class="photo-cell"></td><td>Aqua &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$8-17</td></tr>
-            <tr data-rarity="5"><td>2</td><td class="photo-cell"></td><td>Black &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$40-52</td></tr>
-            <tr data-rarity="8"><td>3</td><td class="photo-cell"></td><td>Blue Baby &amp; White</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$65-110</td></tr>
-            <tr data-rarity="7"><td>4</td><td class="photo-cell"></td><td>Blue Pale &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$35-95</td></tr>
-            <tr data-rarity="2"><td>5</td><td class="photo-cell"></td><td>Blue Medium &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-18</td></tr>
-            <tr data-rarity="10"><td>5G</td><td class="photo-cell"></td><td>Blue Carolina &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$90</td></tr>
-            <tr data-rarity="6"><td>6</td><td class="photo-cell"></td><td>Blue Moody &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$30-50</td></tr>
-            <tr data-rarity="2"><td>7</td><td class="photo-cell"></td><td>Blue Dark &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-18</td></tr>
-            <tr data-rarity="6"><td>8</td><td class="photo-cell"></td><td>Blue University Park &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$120-200</td></tr>
-            <tr data-rarity="10"><td>9</td><td class="photo-cell"></td><td>Brown &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$700-750</td></tr>
-            <tr data-rarity="9"><td>9B</td><td class="photo-cell"></td><td>Brown Medium &amp; White</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-600</td></tr>
-            <tr data-rarity="9"><td>10</td><td class="photo-cell"></td><td>Copper &amp; White</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-600</td></tr>
-            <tr data-rarity="9"><td>11</td><td class="photo-cell"></td><td>Cream &amp; White</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500</td></tr>
-            <tr data-rarity="5"><td>12</td><td class="photo-cell"></td><td>Gold &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$60-80</td></tr>
-            <tr data-rarity="6"><td>13</td><td class="photo-cell"></td><td>Gray &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$60-100</td></tr>
-            <tr data-rarity="2"><td>14</td><td class="photo-cell"></td><td>Green &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-20</td></tr>
-            <tr data-rarity="6"><td>15</td><td class="photo-cell"></td><td>Green Medium &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$25-50</td></tr>
-            <tr data-rarity="8"><td>16</td><td class="photo-cell"></td><td>Gunmetal &amp; White</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$500-550</td></tr>
-            <tr data-rarity="2"><td>17</td><td class="photo-cell"></td><td>Lavender &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$7-18</td></tr>
-            <tr data-rarity="7"><td>18</td><td class="photo-cell"></td><td>Lavender Pale &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$30-55</td></tr>
-            <tr data-rarity="7"><td>19</td><td class="photo-cell"></td><td>Maroon &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$50-80</td></tr>
-            <tr data-rarity="1"><td>20</td><td class="photo-cell"></td><td>Orange Dark &amp; White</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$8-18</td></tr>
-            <tr data-rarity="1"><td>21</td><td class="photo-cell"></td><td>Orange Medium &amp; White</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$8-18</td></tr>
-            <tr data-rarity="7"><td>22</td><td class="photo-cell"></td><td>Orange Pale &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$25-45</td></tr>
-            <tr data-rarity="6"><td>23</td><td class="photo-cell"></td><td>Peach &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$80-100</td></tr>
-            <tr data-rarity="2"><td>24</td><td class="photo-cell"></td><td>Pink Dark &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$8-15</td></tr>
-            <tr data-rarity="3"><td>25</td><td class="photo-cell"></td><td>Pink Medium &amp; White</td><td><span class="rarity-badge rarity-3">3</span></td><td class="value-cell">$10-20</td></tr>
-            <tr data-rarity="5"><td>26</td><td class="photo-cell"></td><td>Pink Pale &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$15-30</td></tr>
-            <tr data-rarity="6"><td>27</td><td class="photo-cell"></td><td>Purple Dark &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-80</td></tr>
-            <tr data-rarity="7"><td>27A</td><td class="photo-cell"></td><td>Purple &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$50-80</td></tr>
-            <tr data-rarity="4"><td>28</td><td class="photo-cell"></td><td>Purple Plum &amp; White</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$15-28</td></tr>
-            <tr data-rarity="2"><td>29</td><td class="photo-cell"></td><td>Red &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-20</td></tr>
-            <tr data-rarity="8"><td>30</td><td class="photo-cell"></td><td>Salmon &amp; White</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$90-110</td></tr>
-            <tr data-rarity="5"><td>31</td><td class="photo-cell"></td><td>Silver &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$60-80</td></tr>
-            <tr data-rarity="2"><td>32</td><td class="photo-cell"></td><td>Teal &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$8-20</td></tr>
-            <tr data-rarity="10"><td>32C</td><td class="photo-cell"></td><td>Transparent &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1800-1900</td></tr>
-            <tr data-rarity="1"><td>33</td><td class="photo-cell"></td><td>Yellow &amp; White</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$8-15</td></tr>
-            <tr data-rarity="4"><td>34</td><td class="photo-cell"></td><td>Yellow Pale &amp; White</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$12-35</td></tr>
+            <tr data-rarity="2" data-photo="aqua-white-1"><td>1</td><td class="photo-cell"></td><td>Aqua &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$8-17</td></tr>
+            <tr data-rarity="5" data-photo="black-white-2"><td>2</td><td class="photo-cell"></td><td>Black &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$40-52</td></tr>
+            <tr data-rarity="8" data-photo="bluebaby-white-3"><td>3</td><td class="photo-cell"></td><td>Blue Baby &amp; White</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$65-110</td></tr>
+            <tr data-rarity="7" data-photo="bluepale-white-4"><td>4</td><td class="photo-cell"></td><td>Blue Pale &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$35-95</td></tr>
+            <tr data-rarity="2" data-photo="bluemedium-white-5"><td>5</td><td class="photo-cell"></td><td>Blue Medium &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-18</td></tr>
+            <tr data-rarity="10" data-photo="bluecarolina-white-5G"><td>5G</td><td class="photo-cell"></td><td>Blue Carolina &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$90</td></tr>
+            <tr data-rarity="6" data-photo="bluemoody-white-6"><td>6</td><td class="photo-cell"></td><td>Blue Moody &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$30-50</td></tr>
+            <tr data-rarity="2" data-photo="bluedark-white-7"><td>7</td><td class="photo-cell"></td><td>Blue Dark &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-18</td></tr>
+            <tr data-rarity="6" data-photo="blueuniversitypark-white-8"><td>8</td><td class="photo-cell"></td><td>Blue University Park &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$120-200</td></tr>
+            <tr data-rarity="10" data-photo="brown-white-9"><td>9</td><td class="photo-cell"></td><td>Brown &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$700-750</td></tr>
+            <tr data-rarity="9" data-photo="brownmedium-white-9B"><td>9B</td><td class="photo-cell"></td><td>Brown Medium &amp; White</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-600</td></tr>
+            <tr data-rarity="9" data-photo="copper-white-10"><td>10</td><td class="photo-cell"></td><td>Copper &amp; White</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-600</td></tr>
+            <tr data-rarity="9" data-photo="cream-white-11"><td>11</td><td class="photo-cell"></td><td>Cream &amp; White</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500</td></tr>
+            <tr data-rarity="5" data-photo="gold-white-12"><td>12</td><td class="photo-cell"></td><td>Gold &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$60-80</td></tr>
+            <tr data-rarity="6" data-photo="grey-white-13"><td>13</td><td class="photo-cell"></td><td>Gray &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$60-100</td></tr>
+            <tr data-rarity="2" data-photo="green-white-14"><td>14</td><td class="photo-cell"></td><td>Green &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-20</td></tr>
+            <tr data-rarity="6" data-photo="greenmedium-white-15"><td>15</td><td class="photo-cell"></td><td>Green Medium &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$25-50</td></tr>
+            <tr data-rarity="8" data-photo="gunmetal-white-16"><td>16</td><td class="photo-cell"></td><td>Gunmetal &amp; White</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$500-550</td></tr>
+            <tr data-rarity="2" data-photo="lavender-white-17"><td>17</td><td class="photo-cell"></td><td>Lavender &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$7-18</td></tr>
+            <tr data-rarity="7" data-photo="lavenderpale-white-18"><td>18</td><td class="photo-cell"></td><td>Lavender Pale &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$30-55</td></tr>
+            <tr data-rarity="7" data-photo="maroon-white-19"><td>19</td><td class="photo-cell"></td><td>Maroon &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$50-80</td></tr>
+            <tr data-rarity="1" data-photo="orangedark-white-20"><td>20</td><td class="photo-cell"></td><td>Orange Dark &amp; White</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$8-18</td></tr>
+            <tr data-rarity="1" data-photo="orangemedium-white-21"><td>21</td><td class="photo-cell"></td><td>Orange Medium &amp; White</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$8-18</td></tr>
+            <tr data-rarity="7" data-photo="orangepale-white-22"><td>22</td><td class="photo-cell"></td><td>Orange Pale &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$25-45</td></tr>
+            <tr data-rarity="6" data-photo="peach-white-23"><td>23</td><td class="photo-cell"></td><td>Peach &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$80-100</td></tr>
+            <tr data-rarity="2" data-photo="pinkdark-white-24"><td>24</td><td class="photo-cell"></td><td>Pink Dark &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$8-15</td></tr>
+            <tr data-rarity="3" data-photo="pinkmedium-white-25"><td>25</td><td class="photo-cell"></td><td>Pink Medium &amp; White</td><td><span class="rarity-badge rarity-3">3</span></td><td class="value-cell">$10-20</td></tr>
+            <tr data-rarity="5" data-photo="pinkpale-white-26"><td>26</td><td class="photo-cell"></td><td>Pink Pale &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$15-30</td></tr>
+            <tr data-rarity="6" data-photo="purpledark-white-27"><td>27</td><td class="photo-cell"></td><td>Purple Dark &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-80</td></tr>
+            <tr data-rarity="7" data-photo="purple-white-27A"><td>27A</td><td class="photo-cell"></td><td>Purple &amp; White</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$50-80</td></tr>
+            <tr data-rarity="4" data-photo="purpleplum-white-28"><td>28</td><td class="photo-cell"></td><td>Purple Plum &amp; White</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$15-28</td></tr>
+            <tr data-rarity="2" data-photo="red-white-29"><td>29</td><td class="photo-cell"></td><td>Red &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$10-20</td></tr>
+            <tr data-rarity="8" data-photo="salmon-white-30"><td>30</td><td class="photo-cell"></td><td>Salmon &amp; White</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$90-110</td></tr>
+            <tr data-rarity="5" data-photo="silver-white-31"><td>31</td><td class="photo-cell"></td><td>Silver &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$60-80</td></tr>
+            <tr data-rarity="2" data-photo="teal-white-32"><td>32</td><td class="photo-cell"></td><td>Teal &amp; White</td><td><span class="rarity-badge rarity-2">2</span></td><td class="value-cell">$8-20</td></tr>
+            <tr data-rarity="10" data-photo="white-transparent"><td>32C</td><td class="photo-cell"></td><td>Transparent &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1800-1900</td></tr>
+            <tr data-rarity="1" data-photo="yellow-white-33"><td>33</td><td class="photo-cell"></td><td>Yellow &amp; White</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$8-15</td></tr>
+            <tr data-rarity="4" data-photo="yellowpale-white-34"><td>34</td><td class="photo-cell"></td><td>Yellow Pale &amp; White</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$12-35</td></tr>
             <tr data-rarity="5"><td>35</td><td class="photo-cell"></td><td>Yellow Optic &amp; White</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$10-20</td></tr>
-            <tr data-rarity="6"><td>36</td><td class="photo-cell"></td><td>Yellow Mustard &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-75</td></tr>
-            <tr data-rarity="10"><td>36A</td><td class="photo-cell"></td><td>Ruby Red &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$800-900</td></tr>
-            <tr data-rarity="10"><td>37</td><td class="photo-cell"></td><td>Aqua &amp; Aqua Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-800</td></tr>
-            <tr data-rarity="9"><td>38</td><td class="photo-cell"></td><td>Aqua &amp; Black</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1100</td></tr>
-            <tr data-rarity="10"><td>39</td><td class="photo-cell"></td><td>Aqua &amp; Blue Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000+</td></tr>
-            <tr data-rarity="10"><td>39A</td><td class="photo-cell"></td><td>Aqua &amp; Blue Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1850-2000</td></tr>
-            <tr data-rarity="9"><td>40</td><td class="photo-cell"></td><td>Aqua &amp; Gold</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1200-1325</td></tr>
-            <tr data-rarity="8"><td>41</td><td class="photo-cell"></td><td>Aqua &amp; Green Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-520</td></tr>
-            <tr data-rarity="5"><td>42</td><td class="photo-cell"></td><td>Aqua &amp; Lavender</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-47</td></tr>
-            <tr data-rarity="6"><td>43</td><td class="photo-cell"></td><td>Aqua &amp; Orange</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$70-100</td></tr>
-            <tr data-rarity="6"><td>43B</td><td class="photo-cell"></td><td>Aqua &amp; Orange Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$70-134</td></tr>
-            <tr data-rarity="8"><td>44</td><td class="photo-cell"></td><td>Aqua &amp; Orange Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-360</td></tr>
-            <tr data-rarity="9"><td>45</td><td class="photo-cell"></td><td>Aqua Dark &amp; Pink Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$350-375</td></tr>
-            <tr data-rarity="8"><td>45F</td><td class="photo-cell"></td><td>Aqua &amp; Pink Baby</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="5"><td>46</td><td class="photo-cell"></td><td>Aqua &amp; Pink Dark</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-50</td></tr>
-            <tr data-rarity="9"><td>47</td><td class="photo-cell"></td><td>Aqua Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-275</td></tr>
-            <tr data-rarity="8"><td>47F</td><td class="photo-cell"></td><td>Aqua &amp; Pink Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$150-200</td></tr>
-            <tr data-rarity="10"><td>48</td><td class="photo-cell"></td><td>Aqua &amp; Purple Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
-            <tr data-rarity="9"><td>49</td><td class="photo-cell"></td><td>Aqua &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1200</td></tr>
-            <tr data-rarity="10"><td>49E</td><td class="photo-cell"></td><td>Aqua &amp; Red</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$900</td></tr>
-            <tr data-rarity="9"><td>50</td><td class="photo-cell"></td><td>Aqua &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1100-1300</td></tr>
-            <tr data-rarity="7"><td>51</td><td class="photo-cell"></td><td>Aqua &amp; Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-250</td></tr>
-            <tr data-rarity="8"><td>52</td><td class="photo-cell"></td><td>Black &amp; Blue Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-350</td></tr>
-            <tr data-rarity="8"><td>53</td><td class="photo-cell"></td><td>Black &amp; Blue Medium</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="8"><td>53C</td><td class="photo-cell"></td><td>Black &amp; Blue Carolina</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$275-350</td></tr>
+            <tr data-rarity="6" data-photo="yellowmustard-white-36"><td>36</td><td class="photo-cell"></td><td>Yellow Mustard &amp; White</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-75</td></tr>
+            <tr data-rarity="10" data-photo="rubyred-white"><td>36A</td><td class="photo-cell"></td><td>Ruby Red &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$800-900</td></tr>
+            <tr data-rarity="10" data-photo="aqua-aquapale-37"><td>37</td><td class="photo-cell"></td><td>Aqua &amp; Aqua Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-800</td></tr>
+            <tr data-rarity="9" data-photo="aqua-black-38"><td>38</td><td class="photo-cell"></td><td>Aqua &amp; Black</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1100</td></tr>
+            <tr data-rarity="10" data-photo="aqua-bluemedium-39"><td>39</td><td class="photo-cell"></td><td>Aqua &amp; Blue Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000+</td></tr>
+            <tr data-rarity="10" data-photo="aqua-bluedark-39A"><td>39A</td><td class="photo-cell"></td><td>Aqua &amp; Blue Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1850-2000</td></tr>
+            <tr data-rarity="9" data-photo="aqua-gold-40"><td>40</td><td class="photo-cell"></td><td>Aqua &amp; Gold</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1200-1325</td></tr>
+            <tr data-rarity="8" data-photo="aqua-greendark-41"><td>41</td><td class="photo-cell"></td><td>Aqua &amp; Green Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-520</td></tr>
+            <tr data-rarity="5" data-photo="aqua-lavender-42"><td>42</td><td class="photo-cell"></td><td>Aqua &amp; Lavender</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-47</td></tr>
+            <tr data-rarity="6" data-photo="aqua-orange-43"><td>43</td><td class="photo-cell"></td><td>Aqua &amp; Orange</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$70-100</td></tr>
+            <tr data-rarity="6" data-photo="aqua-orangemedium-43B"><td>43B</td><td class="photo-cell"></td><td>Aqua &amp; Orange Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$70-134</td></tr>
+            <tr data-rarity="8" data-photo="aqua-orangepale-44"><td>44</td><td class="photo-cell"></td><td>Aqua &amp; Orange Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-360</td></tr>
+            <tr data-rarity="9" data-photo="aquadark-pinkbaby-45"><td>45</td><td class="photo-cell"></td><td>Aqua Dark &amp; Pink Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$350-375</td></tr>
+            <tr data-rarity="8" data-photo="aqua-pinkbaby-45F"><td>45F</td><td class="photo-cell"></td><td>Aqua &amp; Pink Baby</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="5" data-photo="aqua-pinkdark-46"><td>46</td><td class="photo-cell"></td><td>Aqua &amp; Pink Dark</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-50</td></tr>
+            <tr data-rarity="9" data-photo="aquadark-pinkpale-47"><td>47</td><td class="photo-cell"></td><td>Aqua Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-275</td></tr>
+            <tr data-rarity="8" data-photo="aqua-pinkpale-47F"><td>47F</td><td class="photo-cell"></td><td>Aqua &amp; Pink Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$150-200</td></tr>
+            <tr data-rarity="10" data-photo="aqua-purpledark-48"><td>48</td><td class="photo-cell"></td><td>Aqua &amp; Purple Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
+            <tr data-rarity="9" data-photo="aqua-purpleplum-49"><td>49</td><td class="photo-cell"></td><td>Aqua &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1200</td></tr>
+            <tr data-rarity="10" data-photo="aqua-red49E"><td>49E</td><td class="photo-cell"></td><td>Aqua &amp; Red</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$900</td></tr>
+            <tr data-rarity="9" data-photo="aqua-silver-50"><td>50</td><td class="photo-cell"></td><td>Aqua &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1100-1300</td></tr>
+            <tr data-rarity="7" data-photo="aqua-yellow-51"><td>51</td><td class="photo-cell"></td><td>Aqua &amp; Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-250</td></tr>
+            <tr data-rarity="8" data-photo="black-bluedark-52"><td>52</td><td class="photo-cell"></td><td>Black &amp; Blue Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-350</td></tr>
+            <tr data-rarity="8" data-photo="black-bluemedium-53"><td>53</td><td class="photo-cell"></td><td>Black &amp; Blue Medium</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="8" data-photo="black-bluecaroline-53C"><td>53C</td><td class="photo-cell"></td><td>Black &amp; Blue Carolina</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$275-350</td></tr>
             <tr data-rarity="9"><td>54</td><td class="photo-cell"></td><td>Black &amp; Blue Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-600</td></tr>
-            <tr data-rarity="9"><td>55</td><td class="photo-cell"></td><td>Black &amp; Blue Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-750</td></tr>
-            <tr data-rarity="7"><td>56</td><td class="photo-cell"></td><td>Black &amp; Gold</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$147-255</td></tr>
-            <tr data-rarity="9"><td>57</td><td class="photo-cell"></td><td>Black &amp; Green</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1100-1400</td></tr>
-            <tr data-rarity="10"><td>58</td><td class="photo-cell"></td><td>Black &amp; Lavender</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1200</td></tr>
-            <tr data-rarity="6"><td>59</td><td class="photo-cell"></td><td>Black &amp; Orange</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$125-200</td></tr>
-            <tr data-rarity="8"><td>60</td><td class="photo-cell"></td><td>Black &amp; Pink Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$140-210</td></tr>
-            <tr data-rarity="9"><td>61</td><td class="photo-cell"></td><td>Black &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-950</td></tr>
-            <tr data-rarity="9"><td>62</td><td class="photo-cell"></td><td>Black &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
-            <tr data-rarity="6"><td>63</td><td class="photo-cell"></td><td>Black &amp; Red</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$104-224</td></tr>
-            <tr data-rarity="7"><td>64</td><td class="photo-cell"></td><td>Black &amp; Silver</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$150-200</td></tr>
-            <tr data-rarity="6"><td>65</td><td class="photo-cell"></td><td>Black &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$110-130</td></tr>
-            <tr data-rarity="10"><td>66</td><td class="photo-cell"></td><td>Black &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
-            <tr data-rarity="9"><td>67</td><td class="photo-cell"></td><td>Blue Baby &amp; Pink</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$400-650</td></tr>
-            <tr data-rarity="10"><td>67C</td><td class="photo-cell"></td><td>Blue Baby &amp; Blue Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$800-900</td></tr>
-            <tr data-rarity="10"><td>68</td><td class="photo-cell"></td><td>Blue Baby &amp; Red</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1200</td></tr>
-            <tr data-rarity="10"><td>68A</td><td class="photo-cell"></td><td>Blue Baby &amp; Lavender</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$700-800</td></tr>
-            <tr data-rarity="8"><td>69</td><td class="photo-cell"></td><td>Blue Baby &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-480</td></tr>
+            <tr data-rarity="9" data-photo="black-bluebaby-55"><td>55</td><td class="photo-cell"></td><td>Black &amp; Blue Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-750</td></tr>
+            <tr data-rarity="7" data-photo="black-gold-56"><td>56</td><td class="photo-cell"></td><td>Black &amp; Gold</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$147-255</td></tr>
+            <tr data-rarity="9" data-photo="black-green-57"><td>57</td><td class="photo-cell"></td><td>Black &amp; Green</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1100-1400</td></tr>
+            <tr data-rarity="10" data-photo="black-lavender-58"><td>58</td><td class="photo-cell"></td><td>Black &amp; Lavender</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1200</td></tr>
+            <tr data-rarity="6" data-photo="black-orange-59"><td>59</td><td class="photo-cell"></td><td>Black &amp; Orange</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$125-200</td></tr>
+            <tr data-rarity="8" data-photo="black-pinkdark-60"><td>60</td><td class="photo-cell"></td><td>Black &amp; Pink Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$140-210</td></tr>
+            <tr data-rarity="9" data-photo="black-pinkpale-61"><td>61</td><td class="photo-cell"></td><td>Black &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-950</td></tr>
+            <tr data-rarity="9" data-photo="black-purpleplum-62"><td>62</td><td class="photo-cell"></td><td>Black &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
+            <tr data-rarity="6" data-photo="black-red-63"><td>63</td><td class="photo-cell"></td><td>Black &amp; Red</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$104-224</td></tr>
+            <tr data-rarity="7" data-photo="black-silver-64"><td>64</td><td class="photo-cell"></td><td>Black &amp; Silver</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$150-200</td></tr>
+            <tr data-rarity="6" data-photo="black-yellow-65"><td>65</td><td class="photo-cell"></td><td>Black &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$110-130</td></tr>
+            <tr data-rarity="10" data-photo="black-yellowmustard-66"><td>66</td><td class="photo-cell"></td><td>Black &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
+            <tr data-rarity="9" data-photo="babyblue-pink-67"><td>67</td><td class="photo-cell"></td><td>Blue Baby &amp; Pink</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$400-650</td></tr>
+            <tr data-rarity="10" data-photo="bluebaby-bluemedium-67C"><td>67C</td><td class="photo-cell"></td><td>Blue Baby &amp; Blue Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$800-900</td></tr>
+            <tr data-rarity="10" data-photo="bluebaby-red-68"><td>68</td><td class="photo-cell"></td><td>Blue Baby &amp; Red</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1200</td></tr>
+            <tr data-rarity="10" data-photo="babyblue-lavender-68A"><td>68A</td><td class="photo-cell"></td><td>Blue Baby &amp; Lavender</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$700-800</td></tr>
+            <tr data-rarity="8" data-photo="bluebaby-yellow-69"><td>69</td><td class="photo-cell"></td><td>Blue Baby &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-480</td></tr>
             <tr data-rarity="8"><td>70</td><td class="photo-cell"></td><td>Blue Baby &amp; Yellow Optic</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-480</td></tr>
             <tr data-rarity="9"><td>70B</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
-            <tr data-rarity="7"><td>71</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue Medium</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="10"><td>71A</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue (2 distinct shades)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$300-400</td></tr>
-            <tr data-rarity="7"><td>71C</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue Carolina</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="7"><td>72</td><td class="photo-cell"></td><td>Blue Dark &amp; Gold</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$275-450</td></tr>
-            <tr data-rarity="7"><td>73</td><td class="photo-cell"></td><td>Blue Dark &amp; Lavender</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-150</td></tr>
-            <tr data-rarity="4"><td>74</td><td class="photo-cell"></td><td>Blue Dark &amp; Orange</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-45</td></tr>
-            <tr data-rarity="4"><td>74B</td><td class="photo-cell"></td><td>Blue Dark &amp; Orange Medium</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-45</td></tr>
-            <tr data-rarity="6"><td>75</td><td class="photo-cell"></td><td>Blue Dark &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$40-75</td></tr>
-            <tr data-rarity="6"><td>76</td><td class="photo-cell"></td><td>Blue Dark &amp; Pink Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$60-95</td></tr>
-            <tr data-rarity="9"><td>76B</td><td class="photo-cell"></td><td>Blue Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$425-500</td></tr>
-            <tr data-rarity="9"><td>77</td><td class="photo-cell"></td><td>Blue Dark &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$850-1133</td></tr>
-            <tr data-rarity="10"><td>78</td><td class="photo-cell"></td><td>Blue Dark &amp; Purple Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
-            <tr data-rarity="4"><td>79</td><td class="photo-cell"></td><td>Blue Dark &amp; Red</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$25-45</td></tr>
-            <tr data-rarity="7"><td>80</td><td class="photo-cell"></td><td>Blue Dark &amp; Silver</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$205-285</td></tr>
-            <tr data-rarity="6"><td>81</td><td class="photo-cell"></td><td>Blue Dark &amp; Teal</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$90-189</td></tr>
-            <tr data-rarity="4"><td>82</td><td class="photo-cell"></td><td>Blue Dark &amp; Yellow</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-52</td></tr>
-            <tr data-rarity="9"><td>83</td><td class="photo-cell"></td><td>Blue Dark &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1200</td></tr>
-            <tr data-rarity="10"><td>83B</td><td class="photo-cell"></td><td>Blue Michigan &amp; Maize</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1500</td></tr>
-            <tr data-rarity="9"><td>84</td><td class="photo-cell"></td><td>Blue Medium &amp; Gold</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000</td></tr>
-            <tr data-rarity="8"><td>85</td><td class="photo-cell"></td><td>Blue Medium &amp; Lavender</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-545</td></tr>
-            <tr data-rarity="9"><td>85E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Lavender</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$540-560</td></tr>
-            <tr data-rarity="7"><td>86</td><td class="photo-cell"></td><td>Blue Medium &amp; Orange</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$140-190</td></tr>
-            <tr data-rarity="8"><td>86E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Orange</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$140-190</td></tr>
-            <tr data-rarity="6"><td>87</td><td class="photo-cell"></td><td>Blue Medium &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-110</td></tr>
-            <tr data-rarity="6"><td>87E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-110</td></tr>
-            <tr data-rarity="9"><td>88</td><td class="photo-cell"></td><td>Blue Medium &amp; Pink Medium</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-745</td></tr>
-            <tr data-rarity="9"><td>88E</td><td class="photo-cell"></td><td>Blue Medium &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-745</td></tr>
-            <tr data-rarity="8"><td>89</td><td class="photo-cell"></td><td>Blue Medium &amp; Red</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$395-495</td></tr>
-            <tr data-rarity="8"><td>89E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Red</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$425-520</td></tr>
-            <tr data-rarity="9"><td>90</td><td class="photo-cell"></td><td>Blue Medium &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1300</td></tr>
-            <tr data-rarity="5"><td>91</td><td class="photo-cell"></td><td>Blue Medium &amp; Yellow</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$40-65</td></tr>
-            <tr data-rarity="10"><td>91A</td><td class="photo-cell"></td><td>Blue Medium &amp; Blue Carolina</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$300-350</td></tr>
-            <tr data-rarity="9"><td>91E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$195-220</td></tr>
-            <tr data-rarity="9"><td>92</td><td class="photo-cell"></td><td>Blue Pale &amp; Lavender</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$300-425</td></tr>
-            <tr data-rarity="8"><td>93</td><td class="photo-cell"></td><td>Blue Pale &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-440</td></tr>
-            <tr data-rarity="8"><td>94</td><td class="photo-cell"></td><td>Blue Pale &amp; Pink</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-450</td></tr>
-            <tr data-rarity="9"><td>94E</td><td class="photo-cell"></td><td>Blue Pale &amp; Pink Medium</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-750</td></tr>
-            <tr data-rarity="10"><td>95</td><td class="photo-cell"></td><td>Blue Pale &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$750+</td></tr>
-            <tr data-rarity="9"><td>96</td><td class="photo-cell"></td><td>Blue Pale &amp; Red</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$350-580</td></tr>
-            <tr data-rarity="10"><td>96B</td><td class="photo-cell"></td><td>Brown &amp; Caramel</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1600-1800</td></tr>
-            <tr data-rarity="10"><td>96C</td><td class="photo-cell"></td><td>Brown Medium &amp; Caramel</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500</td></tr>
-            <tr data-rarity="9"><td>97</td><td class="photo-cell"></td><td>Brown &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1200</td></tr>
-            <tr data-rarity="9"><td>97B</td><td class="photo-cell"></td><td>Brown Medium &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1100</td></tr>
-            <tr data-rarity="10"><td>98</td><td class="photo-cell"></td><td>Brown &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
-            <tr data-rarity="9"><td>99</td><td class="photo-cell"></td><td>Brown Medium &amp; Mustard</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1450-1500</td></tr>
-            <tr data-rarity="9"><td>99B</td><td class="photo-cell"></td><td>Crimson Dark &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$450-500</td></tr>
+            <tr data-rarity="7" data-photo="bluedark-bluemedium-71"><td>71</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue Medium</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="10" data-photo="bluedark-blue-71A"><td>71A</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue (2 distinct shades)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$300-400</td></tr>
+            <tr data-rarity="7" data-photo="bluedark-bluecarolina-71C"><td>71C</td><td class="photo-cell"></td><td>Blue Dark &amp; Blue Carolina</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="7" data-photo="bluedark-gold-72"><td>72</td><td class="photo-cell"></td><td>Blue Dark &amp; Gold</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$275-450</td></tr>
+            <tr data-rarity="7" data-photo="bluedark-lavender-73"><td>73</td><td class="photo-cell"></td><td>Blue Dark &amp; Lavender</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-150</td></tr>
+            <tr data-rarity="4" data-photo="bluedark-orange-74"><td>74</td><td class="photo-cell"></td><td>Blue Dark &amp; Orange</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-45</td></tr>
+            <tr data-rarity="4" data-photo="bluedark-orangemedium-74B"><td>74B</td><td class="photo-cell"></td><td>Blue Dark &amp; Orange Medium</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-45</td></tr>
+            <tr data-rarity="6" data-photo="bluedark-pinkdark-75"><td>75</td><td class="photo-cell"></td><td>Blue Dark &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$40-75</td></tr>
+            <tr data-rarity="6" data-photo="bluedark-pinkmedium-76"><td>76</td><td class="photo-cell"></td><td>Blue Dark &amp; Pink Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$60-95</td></tr>
+            <tr data-rarity="9" data-photo="bluedark-pinkpale-76B"><td>76B</td><td class="photo-cell"></td><td>Blue Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$425-500</td></tr>
+            <tr data-rarity="9" data-photo="bluedark-purpleplum-77"><td>77</td><td class="photo-cell"></td><td>Blue Dark &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$850-1133</td></tr>
+            <tr data-rarity="10" data-photo="bluedark-purpledark-78"><td>78</td><td class="photo-cell"></td><td>Blue Dark &amp; Purple Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
+            <tr data-rarity="4" data-photo="bluedark-red-79"><td>79</td><td class="photo-cell"></td><td>Blue Dark &amp; Red</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$25-45</td></tr>
+            <tr data-rarity="7" data-photo="bluedark-silver-80"><td>80</td><td class="photo-cell"></td><td>Blue Dark &amp; Silver</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$205-285</td></tr>
+            <tr data-rarity="6" data-photo="bluedark-teal-81"><td>81</td><td class="photo-cell"></td><td>Blue Dark &amp; Teal</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$90-189</td></tr>
+            <tr data-rarity="4" data-photo="bluedark-yellow-82"><td>82</td><td class="photo-cell"></td><td>Blue Dark &amp; Yellow</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-52</td></tr>
+            <tr data-rarity="9" data-photo="bluedark-yellowmustard-83"><td>83</td><td class="photo-cell"></td><td>Blue Dark &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1200</td></tr>
+            <tr data-rarity="10" data-photo="bluemichigam-maize-83B"><td>83B</td><td class="photo-cell"></td><td>Blue Michigan &amp; Maize</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1500</td></tr>
+            <tr data-rarity="9" data-photo="bluemedium-gold-84"><td>84</td><td class="photo-cell"></td><td>Blue Medium &amp; Gold</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000</td></tr>
+            <tr data-rarity="8" data-photo="bluemedium-lavender-85"><td>85</td><td class="photo-cell"></td><td>Blue Medium &amp; Lavender</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-545</td></tr>
+            <tr data-rarity="9" data-photo="bluecarolina-lavender-85E"><td>85E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Lavender</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$540-560</td></tr>
+            <tr data-rarity="7" data-photo="bluemedium-orange-86"><td>86</td><td class="photo-cell"></td><td>Blue Medium &amp; Orange</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$140-190</td></tr>
+            <tr data-rarity="8" data-photo="bluecarolina-orange-86E"><td>86E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Orange</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$140-190</td></tr>
+            <tr data-rarity="6" data-photo="bluemedium-pinkdark-87"><td>87</td><td class="photo-cell"></td><td>Blue Medium &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-110</td></tr>
+            <tr data-rarity="6" data-photo="bluecarolina-pinkdark-87E"><td>87E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-110</td></tr>
+            <tr data-rarity="9" data-photo="bluemedium-pinkmedium-88"><td>88</td><td class="photo-cell"></td><td>Blue Medium &amp; Pink Medium</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-745</td></tr>
+            <tr data-rarity="9" data-photo="bluemedium-pinkpale-88E"><td>88E</td><td class="photo-cell"></td><td>Blue Medium &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-745</td></tr>
+            <tr data-rarity="8" data-photo="bluemedium-red-89"><td>89</td><td class="photo-cell"></td><td>Blue Medium &amp; Red</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$395-495</td></tr>
+            <tr data-rarity="8" data-photo="bluecarolina-red-89E"><td>89E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Red</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$425-520</td></tr>
+            <tr data-rarity="9" data-photo="bluemedium-silver-90"><td>90</td><td class="photo-cell"></td><td>Blue Medium &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1300</td></tr>
+            <tr data-rarity="5" data-photo="bluemedium-yellow-91"><td>91</td><td class="photo-cell"></td><td>Blue Medium &amp; Yellow</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$40-65</td></tr>
+            <tr data-rarity="10" data-photo="blumedium-blue-91A"><td>91A</td><td class="photo-cell"></td><td>Blue Medium &amp; Blue Carolina</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$300-350</td></tr>
+            <tr data-rarity="9" data-photo="bluecarolina-yellow-91E"><td>91E</td><td class="photo-cell"></td><td>Blue Carolina &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$195-220</td></tr>
+            <tr data-rarity="9" data-photo="bluepale-lavender-92"><td>92</td><td class="photo-cell"></td><td>Blue Pale &amp; Lavender</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$300-425</td></tr>
+            <tr data-rarity="8" data-photo="bluepale-yellow-93"><td>93</td><td class="photo-cell"></td><td>Blue Pale &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-440</td></tr>
+            <tr data-rarity="8" data-photo="bluepale-pink-94"><td>94</td><td class="photo-cell"></td><td>Blue Pale &amp; Pink</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-450</td></tr>
+            <tr data-rarity="9" data-photo="bluepale-pinkmedium-94E"><td>94E</td><td class="photo-cell"></td><td>Blue Pale &amp; Pink Medium</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$650-750</td></tr>
+            <tr data-rarity="10" data-photo="bluepale-pinkpale-95"><td>95</td><td class="photo-cell"></td><td>Blue Pale &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$750+</td></tr>
+            <tr data-rarity="9" data-photo="bluepale-red-96"><td>96</td><td class="photo-cell"></td><td>Blue Pale &amp; Red</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$350-580</td></tr>
+            <tr data-rarity="10" data-photo="brown-caramel96B"><td>96B</td><td class="photo-cell"></td><td>Brown &amp; Caramel</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1600-1800</td></tr>
+            <tr data-rarity="10" data-photo="brownmedium-caramel-96C"><td>96C</td><td class="photo-cell"></td><td>Brown Medium &amp; Caramel</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500</td></tr>
+            <tr data-rarity="9" data-photo="brown-orange-97"><td>97</td><td class="photo-cell"></td><td>Brown &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1200</td></tr>
+            <tr data-rarity="9" data-photo="brownmedium-orange-97B"><td>97B</td><td class="photo-cell"></td><td>Brown Medium &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1100</td></tr>
+            <tr data-rarity="10" data-photo="brown-yellow-98"><td>98</td><td class="photo-cell"></td><td>Brown &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
+            <tr data-rarity="9" data-photo="brownmedium-mustard-99"><td>99</td><td class="photo-cell"></td><td>Brown Medium &amp; Mustard</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1450-1500</td></tr>
+            <tr data-rarity="9" data-photo="crimsondark-silver-99B"><td>99B</td><td class="photo-cell"></td><td>Crimson Dark &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$450-500</td></tr>
             <tr data-rarity="10"><td>100</td><td class="photo-cell"></td><td>Copper &amp; Blue</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1500</td></tr>
-            <tr data-rarity="8"><td>101</td><td class="photo-cell"></td><td>Gold &amp; Green</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$450-600</td></tr>
-            <tr data-rarity="10"><td>101G</td><td class="photo-cell"></td><td>Gold &amp; Gold</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000</td></tr>
-            <tr data-rarity="9"><td>102</td><td class="photo-cell"></td><td>Gold &amp; Lavender</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1100</td></tr>
-            <tr data-rarity="9"><td>103</td><td class="photo-cell"></td><td>Gold &amp; Pink</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$600-1000</td></tr>
-            <tr data-rarity="10"><td>103A</td><td class="photo-cell"></td><td>Gold &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000</td></tr>
-            <tr data-rarity="9"><td>104</td><td class="photo-cell"></td><td>Gold &amp; Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1300-1600</td></tr>
-            <tr data-rarity="8"><td>105</td><td class="photo-cell"></td><td>Gold &amp; Purple Plum</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-450</td></tr>
-            <tr data-rarity="9"><td>106</td><td class="photo-cell"></td><td>Gold &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1200-1475</td></tr>
-            <tr data-rarity="9"><td>107</td><td class="photo-cell"></td><td>Gold &amp; Teal</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1100</td></tr>
-            <tr data-rarity="10"><td>108</td><td class="photo-cell"></td><td>Gold &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1800</td></tr>
-            <tr data-rarity="8"><td>109</td><td class="photo-cell"></td><td>Gray &amp; Pink</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$500-600</td></tr>
-            <tr data-rarity="8"><td>110</td><td class="photo-cell"></td><td>Gray &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$500-600</td></tr>
-            <tr data-rarity="10"><td>111</td><td class="photo-cell"></td><td>Gray &amp; Aqua</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500+</td></tr>
-            <tr data-rarity="6"><td>112</td><td class="photo-cell"></td><td>Green Dark &amp; Blue Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$80-118</td></tr>
-            <tr data-rarity="10"><td>112F</td><td class="photo-cell"></td><td>Green Dark &amp; Blue Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
-            <tr data-rarity="7"><td>113</td><td class="photo-cell"></td><td>Green Dark &amp; Lavender</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-150</td></tr>
-            <tr data-rarity="5"><td>114</td><td class="photo-cell"></td><td>Green Dark &amp; Orange</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$35-45</td></tr>
-            <tr data-rarity="5"><td>114B</td><td class="photo-cell"></td><td>Green Dark &amp; Orange Medium</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$35-45</td></tr>
-            <tr data-rarity="10"><td>114C</td><td class="photo-cell"></td><td>Green Dark &amp; Mustard</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1100</td></tr>
-            <tr data-rarity="4"><td>115</td><td class="photo-cell"></td><td>Green Dark &amp; Red</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$26-46</td></tr>
-            <tr data-rarity="4"><td>116</td><td class="photo-cell"></td><td>Green Dark &amp; Yellow</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$25-65</td></tr>
-            <tr data-rarity="6"><td>117</td><td class="photo-cell"></td><td>Green Dark &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$110-150</td></tr>
-            <tr data-rarity="9"><td>118</td><td class="photo-cell"></td><td>Green Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-700</td></tr>
-            <tr data-rarity="9"><td>119</td><td class="photo-cell"></td><td>Green Dark &amp; Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1100-1400</td></tr>
-            <tr data-rarity="10"><td>120</td><td class="photo-cell"></td><td>Green Dark &amp; Purple Plum</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
-            <tr data-rarity="10"><td>121</td><td class="photo-cell"></td><td>Green Dark &amp; Silver</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1500</td></tr>
-            <tr data-rarity="7"><td>122</td><td class="photo-cell"></td><td>Green Dark &amp; Teal</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-200</td></tr>
-            <tr data-rarity="9"><td>123</td><td class="photo-cell"></td><td>Green Dark &amp; Tan</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1200-1300</td></tr>
-            <tr data-rarity="7"><td>124</td><td class="photo-cell"></td><td>Green Medium &amp; Pink Dark</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$60-75</td></tr>
-            <tr data-rarity="5"><td>125</td><td class="photo-cell"></td><td>Green Medium &amp; Pink Pale</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$55-65</td></tr>
-            <tr data-rarity="5"><td>125D</td><td class="photo-cell"></td><td>Green Medium &amp; Pink Medium</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$50-60</td></tr>
-            <tr data-rarity="9"><td>126</td><td class="photo-cell"></td><td>Green Medium &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-900</td></tr>
-            <tr data-rarity="10"><td>127</td><td class="photo-cell"></td><td>Green Lime &amp; Peach</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1600</td></tr>
-            <tr data-rarity="10"><td>128</td><td class="photo-cell"></td><td>Green Lime &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$900-1290</td></tr>
-            <tr data-rarity="7"><td>129</td><td class="photo-cell"></td><td>Lavender &amp; Orange</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$80-115</td></tr>
-            <tr data-rarity="7"><td>129B</td><td class="photo-cell"></td><td>Lavender &amp; Orange Medium</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$80-115</td></tr>
-            <tr data-rarity="9"><td>129E</td><td class="photo-cell"></td><td>Lavender Pale &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$200-250</td></tr>
-            <tr data-rarity="5"><td>130</td><td class="photo-cell"></td><td>Lavender &amp; Pink Dark</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-40</td></tr>
-            <tr data-rarity="9"><td>131</td><td class="photo-cell"></td><td>Lavender &amp; Pink Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$600-760</td></tr>
-            <tr data-rarity="6"><td>132</td><td class="photo-cell"></td><td>Lavender &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$40-70</td></tr>
-            <tr data-rarity="9"><td>132E</td><td class="photo-cell"></td><td>Lavender Medium &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$200-250</td></tr>
-            <tr data-rarity="10"><td>132F</td><td class="photo-cell"></td><td>Lavender Medium &amp; Yellow Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
-            <tr data-rarity="8"><td>133</td><td class="photo-cell"></td><td>Lavender &amp; Red</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$210-265</td></tr>
-            <tr data-rarity="9"><td>134</td><td class="photo-cell"></td><td>Lavender &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
-            <tr data-rarity="5"><td>135</td><td class="photo-cell"></td><td>Lavender &amp; Teal</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$25-60</td></tr>
+            <tr data-rarity="8" data-photo="gold-green-101"><td>101</td><td class="photo-cell"></td><td>Gold &amp; Green</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$450-600</td></tr>
+            <tr data-rarity="10" data-photo="gold-gold-101G"><td>101G</td><td class="photo-cell"></td><td>Gold &amp; Gold</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000</td></tr>
+            <tr data-rarity="9" data-photo="gold-lavender-102"><td>102</td><td class="photo-cell"></td><td>Gold &amp; Lavender</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1100</td></tr>
+            <tr data-rarity="9" data-photo="gold-pink-103"><td>103</td><td class="photo-cell"></td><td>Gold &amp; Pink</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$600-1000</td></tr>
+            <tr data-rarity="10" data-photo="gold-pinkpale-103A"><td>103A</td><td class="photo-cell"></td><td>Gold &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000</td></tr>
+            <tr data-rarity="9" data-photo="gold-purpledark-104"><td>104</td><td class="photo-cell"></td><td>Gold &amp; Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1300-1600</td></tr>
+            <tr data-rarity="8" data-photo="gold-purpleplum-105"><td>105</td><td class="photo-cell"></td><td>Gold &amp; Purple Plum</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-450</td></tr>
+            <tr data-rarity="9" data-photo="gold-silver-106"><td>106</td><td class="photo-cell"></td><td>Gold &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1200-1475</td></tr>
+            <tr data-rarity="9" data-photo="gold-teal-107"><td>107</td><td class="photo-cell"></td><td>Gold &amp; Teal</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1100</td></tr>
+            <tr data-rarity="10" data-photo="gold-yellow-108"><td>108</td><td class="photo-cell"></td><td>Gold &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1800</td></tr>
+            <tr data-rarity="8" data-photo="grey-pink-109"><td>109</td><td class="photo-cell"></td><td>Gray &amp; Pink</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$500-600</td></tr>
+            <tr data-rarity="8" data-photo="grey-yellow-110"><td>110</td><td class="photo-cell"></td><td>Gray &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$500-600</td></tr>
+            <tr data-rarity="10" data-photo="grey-aqua-111"><td>111</td><td class="photo-cell"></td><td>Gray &amp; Aqua</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500+</td></tr>
+            <tr data-rarity="6" data-photo="greendark-bluedark-112"><td>112</td><td class="photo-cell"></td><td>Green Dark &amp; Blue Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$80-118</td></tr>
+            <tr data-rarity="10" data-photo="greendark-bluepale-112F"><td>112F</td><td class="photo-cell"></td><td>Green Dark &amp; Blue Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
+            <tr data-rarity="7" data-photo="greendark-lavender-113"><td>113</td><td class="photo-cell"></td><td>Green Dark &amp; Lavender</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-150</td></tr>
+            <tr data-rarity="5" data-photo="greendark-orange-114"><td>114</td><td class="photo-cell"></td><td>Green Dark &amp; Orange</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$35-45</td></tr>
+            <tr data-rarity="5" data-photo="greendark-orangemedium-114B"><td>114B</td><td class="photo-cell"></td><td>Green Dark &amp; Orange Medium</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$35-45</td></tr>
+            <tr data-rarity="10" data-photo="greendark-mustard-114C"><td>114C</td><td class="photo-cell"></td><td>Green Dark &amp; Mustard</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1100</td></tr>
+            <tr data-rarity="4" data-photo="greendark-red-115"><td>115</td><td class="photo-cell"></td><td>Green Dark &amp; Red</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$26-46</td></tr>
+            <tr data-rarity="4" data-photo="greendark-yellow-116"><td>116</td><td class="photo-cell"></td><td>Green Dark &amp; Yellow</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$25-65</td></tr>
+            <tr data-rarity="6" data-photo="greendark-pinkdark-117"><td>117</td><td class="photo-cell"></td><td>Green Dark &amp; Pink Dark</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$110-150</td></tr>
+            <tr data-rarity="9" data-photo="greendark-pinkpale-118"><td>118</td><td class="photo-cell"></td><td>Green Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-700</td></tr>
+            <tr data-rarity="9" data-photo="greendark-purpledark-119"><td>119</td><td class="photo-cell"></td><td>Green Dark &amp; Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1100-1400</td></tr>
+            <tr data-rarity="10" data-photo="greendark-purpleplum-120"><td>120</td><td class="photo-cell"></td><td>Green Dark &amp; Purple Plum</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
+            <tr data-rarity="10" data-photo="greendark-silver-121"><td>121</td><td class="photo-cell"></td><td>Green Dark &amp; Silver</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1500</td></tr>
+            <tr data-rarity="7" data-photo="greendark-teal-122"><td>122</td><td class="photo-cell"></td><td>Green Dark &amp; Teal</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$100-200</td></tr>
+            <tr data-rarity="9" data-photo="greendark-tan"><td>123</td><td class="photo-cell"></td><td>Green Dark &amp; Tan</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1200-1300</td></tr>
+            <tr data-rarity="7" data-photo="greenmedium-pinkdark-124"><td>124</td><td class="photo-cell"></td><td>Green Medium &amp; Pink Dark</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$60-75</td></tr>
+            <tr data-rarity="5" data-photo="greenmedium-pinkpale-125"><td>125</td><td class="photo-cell"></td><td>Green Medium &amp; Pink Pale</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$55-65</td></tr>
+            <tr data-rarity="5" data-photo="greenmedium-pinkmedium-125D"><td>125D</td><td class="photo-cell"></td><td>Green Medium &amp; Pink Medium</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$50-60</td></tr>
+            <tr data-rarity="9" data-photo="greenmedium-yellow-126"><td>126</td><td class="photo-cell"></td><td>Green Medium &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-900</td></tr>
+            <tr data-rarity="10" data-photo="greenlime-peach"><td>127</td><td class="photo-cell"></td><td>Green Lime &amp; Peach</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1600</td></tr>
+            <tr data-rarity="10" data-photo="greenlime-yellow-128"><td>128</td><td class="photo-cell"></td><td>Green Lime &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$900-1290</td></tr>
+            <tr data-rarity="7" data-photo="lavender-orange-129"><td>129</td><td class="photo-cell"></td><td>Lavender &amp; Orange</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$80-115</td></tr>
+            <tr data-rarity="7" data-photo="lavender-orangemedium-129B"><td>129B</td><td class="photo-cell"></td><td>Lavender &amp; Orange Medium</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$80-115</td></tr>
+            <tr data-rarity="9" data-photo="lavenderpale-orange-129E"><td>129E</td><td class="photo-cell"></td><td>Lavender Pale &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$200-250</td></tr>
+            <tr data-rarity="5" data-photo="lavender-pinkdark-130"><td>130</td><td class="photo-cell"></td><td>Lavender &amp; Pink Dark</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-40</td></tr>
+            <tr data-rarity="9" data-photo="lavender-pinkpale-131"><td>131</td><td class="photo-cell"></td><td>Lavender &amp; Pink Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$600-760</td></tr>
+            <tr data-rarity="6" data-photo="lavender-yellow-132"><td>132</td><td class="photo-cell"></td><td>Lavender &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$40-70</td></tr>
+            <tr data-rarity="9" data-photo="lavenderpale-yellow-132E"><td>132E</td><td class="photo-cell"></td><td>Lavender Medium &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$200-250</td></tr>
+            <tr data-rarity="10" data-photo="lavenderpale-yellowpale-132F"><td>132F</td><td class="photo-cell"></td><td>Lavender Medium &amp; Yellow Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
+            <tr data-rarity="8" data-photo="lavender-red-133"><td>133</td><td class="photo-cell"></td><td>Lavender &amp; Red</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$210-265</td></tr>
+            <tr data-rarity="9" data-photo="lavender-silver-134"><td>134</td><td class="photo-cell"></td><td>Lavender &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
+            <tr data-rarity="5" data-photo="lavender-teal-135"><td>135</td><td class="photo-cell"></td><td>Lavender &amp; Teal</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$25-60</td></tr>
             <tr data-rarity="8"><td>136</td><td class="photo-cell"></td><td>Maroon &amp; Gold</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$355-720</td></tr>
-            <tr data-rarity="10"><td>137</td><td class="photo-cell"></td><td>Maroon &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$900-1100</td></tr>
-            <tr data-rarity="6"><td>138</td><td class="photo-cell"></td><td>Maroon &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$115-200</td></tr>
-            <tr data-rarity="8"><td>139</td><td class="photo-cell"></td><td>Maroon &amp; Silver</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-324</td></tr>
-            <tr data-rarity="10"><td>140</td><td class="photo-cell"></td><td>Olive &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$950-1100</td></tr>
-            <tr data-rarity="8"><td>141</td><td class="photo-cell"></td><td>Orange Dark &amp; Orange Medium</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$244-445</td></tr>
-            <tr data-rarity="7"><td>142</td><td class="photo-cell"></td><td>Orange Dark &amp; Pink</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$88-150</td></tr>
-            <tr data-rarity="10"><td>143</td><td class="photo-cell"></td><td>Orange Medium &amp; Gold</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1300</td></tr>
-            <tr data-rarity="10"><td>144</td><td class="photo-cell"></td><td>Orange Pale &amp; Orange Light</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$400-600</td></tr>
-            <tr data-rarity="6"><td>145</td><td class="photo-cell"></td><td>Orange Medium &amp; Pink</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$110-140</td></tr>
-            <tr data-rarity="7"><td>146</td><td class="photo-cell"></td><td>Orange Medium &amp; Red</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$140-200</td></tr>
-            <tr data-rarity="8"><td>147</td><td class="photo-cell"></td><td>Orange Medium &amp; Purple Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$750-850</td></tr>
-            <tr data-rarity="10"><td>147A</td><td class="photo-cell"></td><td>Orange Medium &amp; Plum</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
-            <tr data-rarity="5"><td>148</td><td class="photo-cell"></td><td>Orange Medium &amp; Teal</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$25-50</td></tr>
-            <tr data-rarity="10"><td>149</td><td class="photo-cell"></td><td>Orange Medium &amp; Transparent</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2049</td></tr>
-            <tr data-rarity="1"><td>150</td><td class="photo-cell"></td><td>Orange Medium &amp; Yellow</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$10-12</td></tr>
+            <tr data-rarity="10" data-photo="maroon-yellow-137"><td>137</td><td class="photo-cell"></td><td>Maroon &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$900-1100</td></tr>
+            <tr data-rarity="6" data-photo="maroon-yellowmustard-138"><td>138</td><td class="photo-cell"></td><td>Maroon &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$115-200</td></tr>
+            <tr data-rarity="8" data-photo="maroon-silver-139"><td>139</td><td class="photo-cell"></td><td>Maroon &amp; Silver</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-324</td></tr>
+            <tr data-rarity="10" data-photo="olive-yellow-140"><td>140</td><td class="photo-cell"></td><td>Olive &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$950-1100</td></tr>
+            <tr data-rarity="8" data-photo="orangedark-orangemedium-141"><td>141</td><td class="photo-cell"></td><td>Orange Dark &amp; Orange Medium</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$244-445</td></tr>
+            <tr data-rarity="7" data-photo="orangedark-pink-142"><td>142</td><td class="photo-cell"></td><td>Orange Dark &amp; Pink</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$88-150</td></tr>
+            <tr data-rarity="10" data-photo="orangemedium-gold-143"><td>143</td><td class="photo-cell"></td><td>Orange Medium &amp; Gold</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1300</td></tr>
+            <tr data-rarity="10" data-photo="orangemedium-orangepale-144"><td>144</td><td class="photo-cell"></td><td>Orange Pale &amp; Orange Light</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$400-600</td></tr>
+            <tr data-rarity="6" data-photo="orangemedium-pink-145"><td>145</td><td class="photo-cell"></td><td>Orange Medium &amp; Pink</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$110-140</td></tr>
+            <tr data-rarity="7" data-photo="orangemedium-red-146"><td>146</td><td class="photo-cell"></td><td>Orange Medium &amp; Red</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$140-200</td></tr>
+            <tr data-rarity="8" data-photo="orangemedium-purpledark-147"><td>147</td><td class="photo-cell"></td><td>Orange Medium &amp; Purple Dark</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$750-850</td></tr>
+            <tr data-rarity="10" data-photo="orangemedium-plum-147A"><td>147A</td><td class="photo-cell"></td><td>Orange Medium &amp; Plum</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
+            <tr data-rarity="5" data-photo="orangemedium-teal-148"><td>148</td><td class="photo-cell"></td><td>Orange Medium &amp; Teal</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$25-50</td></tr>
+            <tr data-rarity="10" data-photo="orangemedium-transparent"><td>149</td><td class="photo-cell"></td><td>Orange Medium &amp; Transparent</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2049</td></tr>
+            <tr data-rarity="1" data-photo="orangemedium-yellow-150"><td>150</td><td class="photo-cell"></td><td>Orange Medium &amp; Yellow</td><td><span class="rarity-badge rarity-1">1</span></td><td class="value-cell">$10-12</td></tr>
             <tr data-rarity="10"><td>151</td><td class="photo-cell"></td><td>Peach &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000</td></tr>
-            <tr data-rarity="10"><td>152</td><td class="photo-cell"></td><td>Pink Dark &amp; Mauve</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200+</td></tr>
+            <tr data-rarity="10" data-photo="pinkdark-mauve-152"><td>152</td><td class="photo-cell"></td><td>Pink Dark &amp; Mauve</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200+</td></tr>
             <tr data-rarity="10"><td>153</td><td class="photo-cell"></td><td>Pink Dark &amp; Pink Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-900</td></tr>
-            <tr data-rarity="10"><td>153F</td><td class="photo-cell"></td><td>Pink Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
-            <tr data-rarity="9"><td>154</td><td class="photo-cell"></td><td>Pink Dark &amp; Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
-            <tr data-rarity="9"><td>154F</td><td class="photo-cell"></td><td>Pink Dark &amp; Purple</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
-            <tr data-rarity="9"><td>155</td><td class="photo-cell"></td><td>Pink Dark &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$820-1200</td></tr>
-            <tr data-rarity="6"><td>156</td><td class="photo-cell"></td><td>Pink Dark &amp; Red</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-70</td></tr>
-            <tr data-rarity="8"><td>157</td><td class="photo-cell"></td><td>Pink Dark &amp; Silver</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-448</td></tr>
-            <tr data-rarity="5"><td>158</td><td class="photo-cell"></td><td>Pink Dark &amp; Teal</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-48</td></tr>
-            <tr data-rarity="6"><td>159</td><td class="photo-cell"></td><td>Pink Dark &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-75</td></tr>
-            <tr data-rarity="10"><td>159F</td><td class="photo-cell"></td><td>Pink Dark &amp; Yellow Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$400</td></tr>
-            <tr data-rarity="9"><td>160</td><td class="photo-cell"></td><td>Pink Pale &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-900</td></tr>
-            <tr data-rarity="7"><td>161</td><td class="photo-cell"></td><td>Pink Pale &amp; Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$90-135</td></tr>
-            <tr data-rarity="10"><td>162</td><td class="photo-cell"></td><td>Purple Dark &amp; Black</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1700</td></tr>
-            <tr data-rarity="10"><td>162B</td><td class="photo-cell"></td><td>Purple Dark &amp; Teal</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1600-1700</td></tr>
-            <tr data-rarity="10"><td>162G</td><td class="photo-cell"></td><td>Purple Dark &amp; Blue Carolina</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000</td></tr>
-            <tr data-rarity="10"><td>163</td><td class="photo-cell"></td><td>Purple Dark &amp; Red</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1600-1800</td></tr>
-            <tr data-rarity="10"><td>164</td><td class="photo-cell"></td><td>Purple Dark &amp; Silver</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1600</td></tr>
-            <tr data-rarity="8"><td>165</td><td class="photo-cell"></td><td>Purple Dark &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$650-$700</td></tr>
-            <tr data-rarity="8"><td>165A</td><td class="photo-cell"></td><td>Purple &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-500</td></tr>
-            <tr data-rarity="8"><td>166</td><td class="photo-cell"></td><td>Purple Dark &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-500</td></tr>
-            <tr data-rarity="9"><td>166A</td><td class="photo-cell"></td><td>Purple &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-750</td></tr>
-            <tr data-rarity="8"><td>167</td><td class="photo-cell"></td><td>Purple Plum &amp; Silver</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$325-485</td></tr>
-            <tr data-rarity="10"><td>167D</td><td class="photo-cell"></td><td>Purple Plum &amp; Blue Med</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
-            <tr data-rarity="10"><td>168</td><td class="photo-cell"></td><td>Purple Plum &amp; Tan</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400</td></tr>
-            <tr data-rarity="10"><td>168D</td><td class="photo-cell"></td><td>Purple Plum &amp; Purple Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
-            <tr data-rarity="8"><td>169</td><td class="photo-cell"></td><td>Purple Plum &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$350-455</td></tr>
-            <tr data-rarity="10"><td>169A</td><td class="photo-cell"></td><td>Purple Plum &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1400</td></tr>
-            <tr data-rarity="10"><td>169D</td><td class="photo-cell"></td><td>Purple Plum &amp; Lavender</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
-            <tr data-rarity="6"><td>170</td><td class="photo-cell"></td><td>Red &amp; Gold</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$125-255</td></tr>
-            <tr data-rarity="6"><td>171</td><td class="photo-cell"></td><td>Red &amp; Silver</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-155</td></tr>
-            <tr data-rarity="8"><td>172</td><td class="photo-cell"></td><td>Red &amp; Red (2 distinct shades)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-225</td></tr>
-            <tr data-rarity="7"><td>173</td><td class="photo-cell"></td><td>Red &amp; Teal</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$175-250</td></tr>
-            <tr data-rarity="4"><td>174</td><td class="photo-cell"></td><td>Red &amp; Yellow</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$50-80</td></tr>
-            <tr data-rarity="8"><td>175</td><td class="photo-cell"></td><td>Red Dark &amp; Red Medium</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-225</td></tr>
-            <tr data-rarity="10"><td>176</td><td class="photo-cell"></td><td>Silver &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1800</td></tr>
-            <tr data-rarity="10"><td>176B</td><td class="photo-cell"></td><td>Silver &amp; Blue Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1600</td></tr>
-            <tr data-rarity="9"><td>177</td><td class="photo-cell"></td><td>Teal &amp; Black</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1150</td></tr>
-            <tr data-rarity="6"><td>178</td><td class="photo-cell"></td><td>Teal &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$30-50</td></tr>
-            <tr data-rarity="9"><td>178A</td><td class="photo-cell"></td><td>Yellow &amp; Yellow Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="6"><td>179</td><td class="photo-cell"></td><td>Solid Aqua</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$70-90</td></tr>
-            <tr data-rarity="9"><td>180</td><td class="photo-cell"></td><td>Solid Blue Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$550-600</td></tr>
-            <tr data-rarity="7"><td>181</td><td class="photo-cell"></td><td>Solid Blue Dark</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$175-250</td></tr>
-            <tr data-rarity="7"><td>182</td><td class="photo-cell"></td><td>Solid Blue Medium</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$200-300</td></tr>
-            <tr data-rarity="7"><td>182E</td><td class="photo-cell"></td><td>Solid Blue Carolina</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="8"><td>183</td><td class="photo-cell"></td><td>Solid Blue Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-450</td></tr>
-            <tr data-rarity="6"><td>184</td><td class="photo-cell"></td><td>Solid Black</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$90-135</td></tr>
-            <tr data-rarity="10"><td>185</td><td class="photo-cell"></td><td>Solid Bronze</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1300</td></tr>
-            <tr data-rarity="9"><td>186</td><td class="photo-cell"></td><td>Solid Copper</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1100</td></tr>
-            <tr data-rarity="7"><td>187</td><td class="photo-cell"></td><td>Solid Green Dark</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$110-210</td></tr>
-            <tr data-rarity="10"><td>187A</td><td class="photo-cell"></td><td>Solid Green Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-700</td></tr>
-            <tr data-rarity="6"><td>188</td><td class="photo-cell"></td><td>Solid Gold</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-135</td></tr>
-            <tr data-rarity="7"><td>189</td><td class="photo-cell"></td><td>Solid Lavender</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$95-115</td></tr>
-            <tr data-rarity="8"><td>190</td><td class="photo-cell"></td><td>Solid Lavender Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$100-135</td></tr>
-            <tr data-rarity="10"><td>190C</td><td class="photo-cell"></td><td>Solid Mustard</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$550-650</td></tr>
-            <tr data-rarity="10"><td>190F</td><td class="photo-cell"></td><td>Solid Maroon</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
-            <tr data-rarity="4"><td>191</td><td class="photo-cell"></td><td>Solid Pink Dark</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$21-32</td></tr>
-            <tr data-rarity="6"><td>192</td><td class="photo-cell"></td><td>Solid Pink Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-55</td></tr>
-            <tr data-rarity="7"><td>193</td><td class="photo-cell"></td><td>Solid Pink Pale</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$150-170</td></tr>
-            <tr data-rarity="3"><td>194</td><td class="photo-cell"></td><td>Solid Orange</td><td><span class="rarity-badge rarity-3">3</span></td><td class="value-cell">$25-45</td></tr>
-            <tr data-rarity="6"><td>194C</td><td class="photo-cell"></td><td>Solid Orange Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$40-60</td></tr>
-            <tr data-rarity="6"><td>195</td><td class="photo-cell"></td><td>Solid Orange (Optic)</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-150</td></tr>
-            <tr data-rarity="6"><td>196</td><td class="photo-cell"></td><td>Solid Peach</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-140</td></tr>
-            <tr data-rarity="10"><td>197</td><td class="photo-cell"></td><td>Solid Pearl</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1800</td></tr>
-            <tr data-rarity="10"><td>197E</td><td class="photo-cell"></td><td>Unfinished Pearl Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$350-500</td></tr>
-            <tr data-rarity="8"><td>198</td><td class="photo-cell"></td><td>Solid Salmon</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-250</td></tr>
-            <tr data-rarity="9"><td>199</td><td class="photo-cell"></td><td>Solid Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$800-900</td></tr>
-            <tr data-rarity="9"><td>199B</td><td class="photo-cell"></td><td>Solid Purple</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$800-900</td></tr>
-            <tr data-rarity="8"><td>200</td><td class="photo-cell"></td><td>Solid Purple Plum</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$600-650</td></tr>
-            <tr data-rarity="6"><td>201</td><td class="photo-cell"></td><td>Solid Red</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$60-95</td></tr>
-            <tr data-rarity="9"><td>202</td><td class="photo-cell"></td><td>Solid Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-1100</td></tr>
-            <tr data-rarity="6"><td>203</td><td class="photo-cell"></td><td>Solid Teal</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100</td></tr>
-            <tr data-rarity="8"><td>203A</td><td class="photo-cell"></td><td>Solid Aqua Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$85-95</td></tr>
-            <tr data-rarity="3"><td>204</td><td class="photo-cell"></td><td>Solid Yellow</td><td><span class="rarity-badge rarity-3">3</span></td><td class="value-cell">$25-30</td></tr>
-            <tr data-rarity="5"><td>204D</td><td class="photo-cell"></td><td>Solid Yellow Pale</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$40-60</td></tr>
-            <tr data-rarity="4"><td>205</td><td class="photo-cell"></td><td>Solid Yellow (Optic)</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-60</td></tr>
-            <tr data-rarity="4"><td>206</td><td class="photo-cell"></td><td>Range Ball Various Colors</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$15-50</td></tr>
-            <tr data-rarity="10"><td>207</td><td class="photo-cell"></td><td>Range Ball Prototype</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
-            <tr data-rarity="10"><td>207E</td><td class="photo-cell"></td><td>Ping Promotional Prototype</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
-            <tr data-rarity="6"><td>208</td><td class="photo-cell"></td><td>Basketball Generic</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-75</td></tr>
-            <tr data-rarity="6"><td>209</td><td class="photo-cell"></td><td>Basketball Jordan</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-60</td></tr>
-            <tr data-rarity="7"><td>210</td><td class="photo-cell"></td><td>Solid White Karsten I-II-III</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$25-30</td></tr>
-            <tr data-rarity="10"><td>210E</td><td class="photo-cell"></td><td>Solid Mustard Karsten I</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$150-200</td></tr>
-            <tr data-rarity="8"><td>211</td><td class="photo-cell"></td><td>Solid Yellow Karsten III</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$100-125</td></tr>
-            <tr data-rarity="7"><td>212</td><td class="photo-cell"></td><td>Test Balls (Various)</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$30-75</td></tr>
-            <tr data-rarity="10"><td>212G</td><td class="photo-cell"></td><td>Ping Print Test Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$350</td></tr>
-            <tr data-rarity="8"><td>213</td><td class="photo-cell"></td><td>Baseball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-300</td></tr>
-            <tr data-rarity="8"><td>214</td><td class="photo-cell"></td><td>Eight Ball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$550-750</td></tr>
-            <tr data-rarity="10"><td>215</td><td class="photo-cell"></td><td>Globe Unmarked</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1500</td></tr>
-            <tr data-rarity="8"><td>216</td><td class="photo-cell"></td><td>1st Gen Eye2 with Roman Numeral Replaced the Eye</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-550</td></tr>
-            <tr data-rarity="9"><td>217</td><td class="photo-cell"></td><td>Zing'n (all white)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$150-200</td></tr>
-            <tr data-rarity="9"><td>217A</td><td class="photo-cell"></td><td>Eye 2 (all white)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$65-110</td></tr>
-            <tr data-rarity="9"><td>218</td><td class="photo-cell"></td><td>Solid Yellow CT374</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$90-105</td></tr>
-            <tr data-rarity="9"><td>219</td><td class="photo-cell"></td><td>Solid Orange CT374</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$90-105</td></tr>
-            <tr data-rarity="10"><td>220</td><td class="photo-cell"></td><td>Crenel Pink Dark &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1750</td></tr>
-            <tr data-rarity="10"><td>220C</td><td class="photo-cell"></td><td>Crenel Red &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1750</td></tr>
-            <tr data-rarity="9"><td>221</td><td class="photo-cell"></td><td>Crenel Yellow &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1350</td></tr>
-            <tr data-rarity="10"><td>222</td><td class="photo-cell"></td><td>Crenel Yellow/White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1750</td></tr>
-            <tr data-rarity="10"><td>222A</td><td class="photo-cell"></td><td>Crenel Mustard/Shaded</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400</td></tr>
-            <tr data-rarity="10"><td>223</td><td class="photo-cell"></td><td>Unfinished Crenel Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$400-500</td></tr>
-            <tr data-rarity="10"><td>223B</td><td class="photo-cell"></td><td>Silver &amp; Mustard (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200</td></tr>
-            <tr data-rarity="10"><td>224</td><td class="photo-cell"></td><td>Camo Swirl (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2300-2400</td></tr>
-            <tr data-rarity="10"><td>225</td><td class="photo-cell"></td><td>Orange Yellow Swirl (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2300-2400</td></tr>
-            <tr data-rarity="10"><td>226</td><td class="photo-cell"></td><td>Pink Red Swirl (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2300-2400</td></tr>
-            <tr data-rarity="10"><td>227</td><td class="photo-cell"></td><td>Crystal Light Pink (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000-2200</td></tr>
-            <tr data-rarity="10"><td>228</td><td class="photo-cell"></td><td>Crystal Light Blue (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000-2200</td></tr>
-            <tr data-rarity="10"><td>229</td><td class="photo-cell"></td><td>Crystal Off White (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000-2200</td></tr>
-            <tr data-rarity="10"><td>230</td><td class="photo-cell"></td><td>Crystal Raspberry (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2100-2200</td></tr>
-            <tr data-rarity="10"><td>231</td><td class="photo-cell"></td><td>Crystal Purple (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2100</td></tr>
-            <tr data-rarity="10"><td>232</td><td class="photo-cell"></td><td>Beachball (employee creation)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2800</td></tr>
-            <tr data-rarity="8"><td>233</td><td class="photo-cell"></td><td>Red and White (Santa)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-500</td></tr>
-            <tr data-rarity="8"><td>233E</td><td class="photo-cell"></td><td>White Eye (Santa)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="10"><td>233F</td><td class="photo-cell"></td><td>Blue and White (Santa)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$525</td></tr>
-            <tr data-rarity="10"><td>233G</td><td class="photo-cell"></td><td>Green and White (Santa)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$475-525</td></tr>
-            <tr data-rarity="8"><td>234</td><td class="photo-cell"></td><td>Black and White (Celebrity Ball)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-450</td></tr>
-            <tr data-rarity="10"><td>235</td><td class="photo-cell"></td><td>A. Solheim Test Balls (42 color variations)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-1000</td></tr>
-            <tr data-rarity="8"><td>236</td><td class="photo-cell"></td><td>Ping/Nike Various Colors</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$55-70</td></tr>
-            <tr data-rarity="9"><td>237</td><td class="photo-cell"></td><td>Ping/Nike 1/2 Brown Colors</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$300-325</td></tr>
-            <tr data-rarity="8"><td>238</td><td class="photo-cell"></td><td>Karsten B/W Ambassador 1997</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$125-150</td></tr>
-            <tr data-rarity="9"><td>239D</td><td class="photo-cell"></td><td>Blue/White Penn State</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$400-450</td></tr>
-            <tr data-rarity="7"><td>240</td><td class="photo-cell"></td><td>Pink Floyd Solid Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$175-200</td></tr>
-            <tr data-rarity="8"><td>241</td><td class="photo-cell"></td><td>Pink Floyd Solid Pink</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$195-250</td></tr>
-            <tr data-rarity="7"><td>242</td><td class="photo-cell"></td><td>McDonalds Red/Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$150-200</td></tr>
-            <tr data-rarity="8"><td>243</td><td class="photo-cell"></td><td>Teal &amp; White (Eye)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$60-80</td></tr>
-            <tr data-rarity="9"><td>244</td><td class="photo-cell"></td><td>Teal &amp; Pink (Eye)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="9"><td>245</td><td class="photo-cell"></td><td>Teal &amp; Lavender (Eye)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-300</td></tr>
-            <tr data-rarity="10"><td>246</td><td class="photo-cell"></td><td>Teal &amp; Purple Dark (Eye)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000</td></tr>
-            <tr data-rarity="10"><td>247</td><td class="photo-cell"></td><td>Deep Teal Blue &amp; Brass (Eye)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2500</td></tr>
-            <tr data-rarity="7"><td>248</td><td class="photo-cell"></td><td>Karsten Birthday 80th 1991</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$60-95</td></tr>
-            <tr data-rarity="7"><td>249</td><td class="photo-cell"></td><td>Karsten 50th Anniversary</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$60-95</td></tr>
-            <tr data-rarity="8"><td>250</td><td class="photo-cell"></td><td>Red/White 1995 Christmas Ball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$80-100</td></tr>
-            <tr data-rarity="8"><td>251</td><td class="photo-cell"></td><td>Ping Zing White 1995 Christmas Ball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$50-70</td></tr>
-            <tr data-rarity="10"><td>252</td><td class="photo-cell"></td><td>Gold Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600</td></tr>
-            <tr data-rarity="10"><td>253</td><td class="photo-cell"></td><td>Silver Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
-            <tr data-rarity="10"><td>254</td><td class="photo-cell"></td><td>Bronze Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400</td></tr>
-            <tr data-rarity="10"><td>254F</td><td class="photo-cell"></td><td>White Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$300</td></tr>
-            <tr data-rarity="10"><td>255</td><td class="photo-cell"></td><td>Charcoal with Gold Equator Line (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-$1100</td></tr>
+            <tr data-rarity="10" data-photo="pinkdark-pinkpale-153F"><td>153F</td><td class="photo-cell"></td><td>Pink Dark &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
+            <tr data-rarity="9" data-photo="pinkdark-purpledark-154"><td>154</td><td class="photo-cell"></td><td>Pink Dark &amp; Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
+            <tr data-rarity="9" data-photo="pinkdark-purple-154F"><td>154F</td><td class="photo-cell"></td><td>Pink Dark &amp; Purple</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1000</td></tr>
+            <tr data-rarity="9" data-photo="pinkdark-purpleplum-155"><td>155</td><td class="photo-cell"></td><td>Pink Dark &amp; Purple Plum</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$820-1200</td></tr>
+            <tr data-rarity="6" data-photo="pinkdark-red-156"><td>156</td><td class="photo-cell"></td><td>Pink Dark &amp; Red</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-70</td></tr>
+            <tr data-rarity="8" data-photo="pinkdark-silver-157"><td>157</td><td class="photo-cell"></td><td>Pink Dark &amp; Silver</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-448</td></tr>
+            <tr data-rarity="5" data-photo="pinkdark-teal-158"><td>158</td><td class="photo-cell"></td><td>Pink Dark &amp; Teal</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$30-48</td></tr>
+            <tr data-rarity="6" data-photo="pinkdark-yellow-159"><td>159</td><td class="photo-cell"></td><td>Pink Dark &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-75</td></tr>
+            <tr data-rarity="10" data-photo="pinkdark-yellowpale-159F"><td>159F</td><td class="photo-cell"></td><td>Pink Dark &amp; Yellow Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$400</td></tr>
+            <tr data-rarity="9" data-photo="pinkpale-silver-160"><td>160</td><td class="photo-cell"></td><td>Pink Pale &amp; Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-900</td></tr>
+            <tr data-rarity="7" data-photo="pinkpale-yellow-161"><td>161</td><td class="photo-cell"></td><td>Pink Pale &amp; Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$90-135</td></tr>
+            <tr data-rarity="10" data-photo="purpledark-black-162"><td>162</td><td class="photo-cell"></td><td>Purple Dark &amp; Black</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1700</td></tr>
+            <tr data-rarity="10" data-photo="purpledark-teal-162B"><td>162B</td><td class="photo-cell"></td><td>Purple Dark &amp; Teal</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1600-1700</td></tr>
+            <tr data-rarity="10" data-photo="purpledark-bluecarolina-162G"><td>162G</td><td class="photo-cell"></td><td>Purple Dark &amp; Blue Carolina</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000</td></tr>
+            <tr data-rarity="10" data-photo="purpledark-red-163"><td>163</td><td class="photo-cell"></td><td>Purple Dark &amp; Red</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1600-1800</td></tr>
+            <tr data-rarity="10" data-photo="purpledark-silver-164"><td>164</td><td class="photo-cell"></td><td>Purple Dark &amp; Silver</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1600</td></tr>
+            <tr data-rarity="8" data-photo="purpledark-yellowmustard-165"><td>165</td><td class="photo-cell"></td><td>Purple Dark &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$650-$700</td></tr>
+            <tr data-rarity="8" data-photo="purple-yellowmustard-165A"><td>165A</td><td class="photo-cell"></td><td>Purple &amp; Yellow Mustard</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-500</td></tr>
+            <tr data-rarity="8" data-photo="purpledark-yellow-166"><td>166</td><td class="photo-cell"></td><td>Purple Dark &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-500</td></tr>
+            <tr data-rarity="9" data-photo="purple-yellow-166A"><td>166A</td><td class="photo-cell"></td><td>Purple &amp; Yellow</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$500-750</td></tr>
+            <tr data-rarity="8" data-photo="purpleplum-silver-167"><td>167</td><td class="photo-cell"></td><td>Purple Plum &amp; Silver</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$325-485</td></tr>
+            <tr data-rarity="10" data-photo="purpleplub-bluemedium-167D"><td>167D</td><td class="photo-cell"></td><td>Purple Plum &amp; Blue Med</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
+            <tr data-rarity="10" data-photo="tan-plum"><td>168</td><td class="photo-cell"></td><td>Purple Plum &amp; Tan</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400</td></tr>
+            <tr data-rarity="10" data-photo="purpleplum-purpledark-168D"><td>168D</td><td class="photo-cell"></td><td>Purple Plum &amp; Purple Dark</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400-1600</td></tr>
+            <tr data-rarity="8" data-photo="purpleplum-yellow"><td>169</td><td class="photo-cell"></td><td>Purple Plum &amp; Yellow</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$350-455</td></tr>
+            <tr data-rarity="10" data-photo="purpleplum-pinkpale-169A"><td>169A</td><td class="photo-cell"></td><td>Purple Plum &amp; Pink Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1400</td></tr>
+            <tr data-rarity="10" data-photo="purpleplum-lavender-169D"><td>169D</td><td class="photo-cell"></td><td>Purple Plum &amp; Lavender</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1300-1500</td></tr>
+            <tr data-rarity="6" data-photo="red-gold-170"><td>170</td><td class="photo-cell"></td><td>Red &amp; Gold</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$125-255</td></tr>
+            <tr data-rarity="6" data-photo="red-silver-171"><td>171</td><td class="photo-cell"></td><td>Red &amp; Silver</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-155</td></tr>
+            <tr data-rarity="8" data-photo="red-red-172"><td>172</td><td class="photo-cell"></td><td>Red &amp; Red (2 distinct shades)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-225</td></tr>
+            <tr data-rarity="7" data-photo="red-teal-173"><td>173</td><td class="photo-cell"></td><td>Red &amp; Teal</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$175-250</td></tr>
+            <tr data-rarity="4" data-photo="red-yellow-174"><td>174</td><td class="photo-cell"></td><td>Red &amp; Yellow</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$50-80</td></tr>
+            <tr data-rarity="8" data-photo="reddark-redmedium-175"><td>175</td><td class="photo-cell"></td><td>Red Dark &amp; Red Medium</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-225</td></tr>
+            <tr data-rarity="10" data-photo="silver-yellow-176"><td>176</td><td class="photo-cell"></td><td>Silver &amp; Yellow</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1800</td></tr>
+            <tr data-rarity="10" data-photo="silver-bluepale-176B"><td>176B</td><td class="photo-cell"></td><td>Silver &amp; Blue Pale</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1600</td></tr>
+            <tr data-rarity="9" data-photo="teal-black-177"><td>177</td><td class="photo-cell"></td><td>Teal &amp; Black</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$900-1150</td></tr>
+            <tr data-rarity="6" data-photo="teal-yellow-178"><td>178</td><td class="photo-cell"></td><td>Teal &amp; Yellow</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$30-50</td></tr>
+            <tr data-rarity="9" data-photo="yellow-yellowpale-178A"><td>178A</td><td class="photo-cell"></td><td>Yellow &amp; Yellow Pale</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="6" data-photo="solid-aqua-179"><td>179</td><td class="photo-cell"></td><td>Solid Aqua</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$70-90</td></tr>
+            <tr data-rarity="9" data-photo="solid-baby-blue-180"><td>180</td><td class="photo-cell"></td><td>Solid Blue Baby</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$550-600</td></tr>
+            <tr data-rarity="7" data-photo="solid-blue-dark-181"><td>181</td><td class="photo-cell"></td><td>Solid Blue Dark</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$175-250</td></tr>
+            <tr data-rarity="7" data-photo="solid-blue-medium-182"><td>182</td><td class="photo-cell"></td><td>Solid Blue Medium</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$200-300</td></tr>
+            <tr data-rarity="7" data-photo="solid-blue-caroline-182E"><td>182E</td><td class="photo-cell"></td><td>Solid Blue Carolina</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="8" data-photo="solid-blue-pale-183"><td>183</td><td class="photo-cell"></td><td>Solid Blue Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-450</td></tr>
+            <tr data-rarity="6" data-photo="solid-black-184"><td>184</td><td class="photo-cell"></td><td>Solid Black</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$90-135</td></tr>
+            <tr data-rarity="10" data-photo="solid-bronze-185"><td>185</td><td class="photo-cell"></td><td>Solid Bronze</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200-1300</td></tr>
+            <tr data-rarity="9" data-photo="solid-copper-186"><td>186</td><td class="photo-cell"></td><td>Solid Copper</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1000-1100</td></tr>
+            <tr data-rarity="7" data-photo="solid-green-dark-187"><td>187</td><td class="photo-cell"></td><td>Solid Green Dark</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$110-210</td></tr>
+            <tr data-rarity="10" data-photo="solid-green-medium-187A"><td>187A</td><td class="photo-cell"></td><td>Solid Green Medium</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-700</td></tr>
+            <tr data-rarity="6" data-photo="solid-gold-188"><td>188</td><td class="photo-cell"></td><td>Solid Gold</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-135</td></tr>
+            <tr data-rarity="7" data-photo="solid-lavender-189"><td>189</td><td class="photo-cell"></td><td>Solid Lavender</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$95-115</td></tr>
+            <tr data-rarity="8" data-photo="solid-lavender-pale-190"><td>190</td><td class="photo-cell"></td><td>Solid Lavender Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$100-135</td></tr>
+            <tr data-rarity="10" data-photo="solid-mustard-190C"><td>190C</td><td class="photo-cell"></td><td>Solid Mustard</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$550-650</td></tr>
+            <tr data-rarity="10" data-photo="solid-maroon-190F"><td>190F</td><td class="photo-cell"></td><td>Solid Maroon</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
+            <tr data-rarity="4" data-photo="solid-pink-dark-191"><td>191</td><td class="photo-cell"></td><td>Solid Pink Dark</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$21-32</td></tr>
+            <tr data-rarity="6" data-photo="solid-pink-medium-192"><td>192</td><td class="photo-cell"></td><td>Solid Pink Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-55</td></tr>
+            <tr data-rarity="7" data-photo="solid-pink-pale-193"><td>193</td><td class="photo-cell"></td><td>Solid Pink Pale</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$150-170</td></tr>
+            <tr data-rarity="3" data-photo="solid-orange-194"><td>194</td><td class="photo-cell"></td><td>Solid Orange</td><td><span class="rarity-badge rarity-3">3</span></td><td class="value-cell">$25-45</td></tr>
+            <tr data-rarity="6" data-photo="solid-orange-medium-194C"><td>194C</td><td class="photo-cell"></td><td>Solid Orange Medium</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$40-60</td></tr>
+            <tr data-rarity="6" data-photo="solid-orange-optic-195"><td>195</td><td class="photo-cell"></td><td>Solid Orange (Optic)</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-150</td></tr>
+            <tr data-rarity="6" data-photo="solid-peach-196"><td>196</td><td class="photo-cell"></td><td>Solid Peach</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100-140</td></tr>
+            <tr data-rarity="10" data-photo="solid-pearl-197"><td>197</td><td class="photo-cell"></td><td>Solid Pearl</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1800</td></tr>
+            <tr data-rarity="10" data-photo="unfinishedpearl-197E"><td>197E</td><td class="photo-cell"></td><td>Unfinished Pearl Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$350-500</td></tr>
+            <tr data-rarity="8" data-photo="solid-salmon-198"><td>198</td><td class="photo-cell"></td><td>Solid Salmon</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-250</td></tr>
+            <tr data-rarity="9" data-photo="solid-purpledark-199"><td>199</td><td class="photo-cell"></td><td>Solid Purple Dark</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$800-900</td></tr>
+            <tr data-rarity="9" data-photo="solid-purple-199B"><td>199B</td><td class="photo-cell"></td><td>Solid Purple</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$800-900</td></tr>
+            <tr data-rarity="8" data-photo="solid-purple-plum-200"><td>200</td><td class="photo-cell"></td><td>Solid Purple Plum</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$600-650</td></tr>
+            <tr data-rarity="6" data-photo="solid-red-201"><td>201</td><td class="photo-cell"></td><td>Solid Red</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$60-95</td></tr>
+            <tr data-rarity="9" data-photo="solid-silver-202"><td>202</td><td class="photo-cell"></td><td>Solid Silver</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$700-1100</td></tr>
+            <tr data-rarity="6" data-photo="solid-teal-203"><td>203</td><td class="photo-cell"></td><td>Solid Teal</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$100</td></tr>
+            <tr data-rarity="8" data-photo="solid-aqua-pale-203A"><td>203A</td><td class="photo-cell"></td><td>Solid Aqua Pale</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$85-95</td></tr>
+            <tr data-rarity="3" data-photo="solid-yellow-204"><td>204</td><td class="photo-cell"></td><td>Solid Yellow</td><td><span class="rarity-badge rarity-3">3</span></td><td class="value-cell">$25-30</td></tr>
+            <tr data-rarity="5" data-photo="solidyellowpale-204D"><td>204D</td><td class="photo-cell"></td><td>Solid Yellow Pale</td><td><span class="rarity-badge rarity-5">5</span></td><td class="value-cell">$40-60</td></tr>
+            <tr data-rarity="4" data-photo="solid-yello-optic-205"><td>205</td><td class="photo-cell"></td><td>Solid Yellow (Optic)</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$30-60</td></tr>
+            <tr data-rarity="4" data-photo="range-ball-various-colors-206"><td>206</td><td class="photo-cell"></td><td>Range Ball Various Colors</td><td><span class="rarity-badge rarity-4">4</span></td><td class="value-cell">$15-50</td></tr>
+            <tr data-rarity="10" data-photo="range-ball-prototype-207"><td>207</td><td class="photo-cell"></td><td>Range Ball Prototype</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
+            <tr data-rarity="10" data-photo="ping-promo-prototype-207E"><td>207E</td><td class="photo-cell"></td><td>Ping Promotional Prototype</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$500</td></tr>
+            <tr data-rarity="6" data-photo="basketball-generic-208"><td>208</td><td class="photo-cell"></td><td>Basketball Generic</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$55-75</td></tr>
+            <tr data-rarity="6" data-photo="basketball-jordan-209"><td>209</td><td class="photo-cell"></td><td>Basketball Jordan</td><td><span class="rarity-badge rarity-6">6</span></td><td class="value-cell">$45-60</td></tr>
+            <tr data-rarity="7" data-photo="solid-white-karsten-I-II-III-210"><td>210</td><td class="photo-cell"></td><td>Solid White Karsten I-II-III</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$25-30</td></tr>
+            <tr data-rarity="10" data-photo="solid-mustard-karsten-I-210E"><td>210E</td><td class="photo-cell"></td><td>Solid Mustard Karsten I</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$150-200</td></tr>
+            <tr data-rarity="8" data-photo="solid-yellow-karsten-III-211"><td>211</td><td class="photo-cell"></td><td>Solid Yellow Karsten III</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$100-125</td></tr>
+            <tr data-rarity="7" data-photo="test-ball-various-212"><td>212</td><td class="photo-cell"></td><td>Test Balls (Various)</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$30-75</td></tr>
+            <tr data-rarity="10" data-photo="ping-print-test-ball-212G"><td>212G</td><td class="photo-cell"></td><td>Ping Print Test Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$350</td></tr>
+            <tr data-rarity="8" data-photo="baseball-213"><td>213</td><td class="photo-cell"></td><td>Baseball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$200-300</td></tr>
+            <tr data-rarity="8" data-photo="eightball-214"><td>214</td><td class="photo-cell"></td><td>Eight Ball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$550-750</td></tr>
+            <tr data-rarity="10" data-photo="globe-unmarked-215"><td>215</td><td class="photo-cell"></td><td>Globe Unmarked</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-1500</td></tr>
+            <tr data-rarity="8" data-photo="1st-gen-eye2-from-roman-numeral-eye-216"><td>216</td><td class="photo-cell"></td><td>1st Gen Eye2 with Roman Numeral Replaced the Eye</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-550</td></tr>
+            <tr data-rarity="9" data-photo="zing-all-white-217"><td>217</td><td class="photo-cell"></td><td>Zing'n (all white)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$150-200</td></tr>
+            <tr data-rarity="9" data-photo="eye-2-all-white-217A"><td>217A</td><td class="photo-cell"></td><td>Eye 2 (all white)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$65-110</td></tr>
+            <tr data-rarity="9" data-photo="solid-yellow-CT374-218"><td>218</td><td class="photo-cell"></td><td>Solid Yellow CT374</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$90-105</td></tr>
+            <tr data-rarity="9" data-photo="solid-orange-CT374-219"><td>219</td><td class="photo-cell"></td><td>Solid Orange CT374</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$90-105</td></tr>
+            <tr data-rarity="10" data-photo="crenelpingdark-white"><td>220</td><td class="photo-cell"></td><td>Crenel Pink Dark &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1750</td></tr>
+            <tr data-rarity="10" data-photo="crenelred-white"><td>220C</td><td class="photo-cell"></td><td>Crenel Red &amp; White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1750</td></tr>
+            <tr data-rarity="9" data-photo="crenelyellow-orange"><td>221</td><td class="photo-cell"></td><td>Crenel Yellow &amp; Orange</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$1350</td></tr>
+            <tr data-rarity="10" data-photo="CrenelYellow-White-222"><td>222</td><td class="photo-cell"></td><td>Crenel Yellow/White</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1500-1750</td></tr>
+            <tr data-rarity="10" data-photo="crenel-mustard-shaded-222A"><td>222A</td><td class="photo-cell"></td><td>Crenel Mustard/Shaded</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400</td></tr>
+            <tr data-rarity="10" data-photo="unfinished-crenel-ball-223"><td>223</td><td class="photo-cell"></td><td>Unfinished Crenel Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$400-500</td></tr>
+            <tr data-rarity="10" data-photo="silver-mustard-223B"><td>223B</td><td class="photo-cell"></td><td>Silver &amp; Mustard (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1200</td></tr>
+            <tr data-rarity="10" data-photo="camo-swirl-proto-224"><td>224</td><td class="photo-cell"></td><td>Camo Swirl (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2300-2400</td></tr>
+            <tr data-rarity="10" data-photo="orange-yellow-swirl-proto"><td>225</td><td class="photo-cell"></td><td>Orange Yellow Swirl (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2300-2400</td></tr>
+            <tr data-rarity="10" data-photo="pinkish-red-226"><td>226</td><td class="photo-cell"></td><td>Pink Red Swirl (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2300-2400</td></tr>
+            <tr data-rarity="10" data-photo="crystal-light-pink-227"><td>227</td><td class="photo-cell"></td><td>Crystal Light Pink (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000-2200</td></tr>
+            <tr data-rarity="10" data-photo="crystal-light-blue-228"><td>228</td><td class="photo-cell"></td><td>Crystal Light Blue (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000-2200</td></tr>
+            <tr data-rarity="10" data-photo="crystal-off-white-229"><td>229</td><td class="photo-cell"></td><td>Crystal Off White (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000-2200</td></tr>
+            <tr data-rarity="10" data-photo="crystal-raspberry-proto-230"><td>230</td><td class="photo-cell"></td><td>Crystal Raspberry (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2100-2200</td></tr>
+            <tr data-rarity="10" data-photo="crystal-purple-proto-231"><td>231</td><td class="photo-cell"></td><td>Crystal Purple (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2100</td></tr>
+            <tr data-rarity="10" data-photo="beachball-232"><td>232</td><td class="photo-cell"></td><td>Beachball (employee creation)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2800</td></tr>
+            <tr data-rarity="8" data-photo="red-white-santa-233"><td>233</td><td class="photo-cell"></td><td>Red and White (Santa)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$400-500</td></tr>
+            <tr data-rarity="8" data-photo="white-eye-santa-233E"><td>233E</td><td class="photo-cell"></td><td>White Eye (Santa)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="10" data-photo="blue-white-santa-233F"><td>233F</td><td class="photo-cell"></td><td>Blue and White (Santa)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$525</td></tr>
+            <tr data-rarity="10" data-photo="green-white-santa-233G"><td>233G</td><td class="photo-cell"></td><td>Green and White (Santa)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$475-525</td></tr>
+            <tr data-rarity="8" data-photo="black-white-celebrity-ball-234"><td>234</td><td class="photo-cell"></td><td>Black and White (Celebrity Ball)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$300-450</td></tr>
+            <tr data-rarity="10" data-photo="A-Solheim-test-ball-various-235"><td>235</td><td class="photo-cell"></td><td>A. Solheim Test Balls (42 color variations)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600-1000</td></tr>
+            <tr data-rarity="8" data-photo="ping-nike-various-colors-236"><td>236</td><td class="photo-cell"></td><td>Ping/Nike Various Colors</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$55-70</td></tr>
+            <tr data-rarity="9" data-photo="ping-nike-half-brown-colors-237"><td>237</td><td class="photo-cell"></td><td>Ping/Nike 1/2 Brown Colors</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$300-325</td></tr>
+            <tr data-rarity="8" data-photo="karsten-bw-ambassador-1997-238"><td>238</td><td class="photo-cell"></td><td>Karsten B/W Ambassador 1997</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$125-150</td></tr>
+            <tr data-rarity="9" data-photo="bluewhite-penn-state-239D"><td>239D</td><td class="photo-cell"></td><td>Blue/White Penn State</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$400-450</td></tr>
+            <tr data-rarity="7" data-photo="pink-floyd-solid-yellow-240"><td>240</td><td class="photo-cell"></td><td>Pink Floyd Solid Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$175-200</td></tr>
+            <tr data-rarity="8" data-photo="pink-floyd-solid-pink-241"><td>241</td><td class="photo-cell"></td><td>Pink Floyd Solid Pink</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$195-250</td></tr>
+            <tr data-rarity="7" data-photo="McDonalds-redyellow-242"><td>242</td><td class="photo-cell"></td><td>McDonalds Red/Yellow</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$150-200</td></tr>
+            <tr data-rarity="8" data-photo="teal-white-eye-243"><td>243</td><td class="photo-cell"></td><td>Teal &amp; White (Eye)</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$60-80</td></tr>
+            <tr data-rarity="9" data-photo="teal-pink-eye-244"><td>244</td><td class="photo-cell"></td><td>Teal &amp; Pink (Eye)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="9" data-photo="teal-lavender-eye-245"><td>245</td><td class="photo-cell"></td><td>Teal &amp; Lavender (Eye)</td><td><span class="rarity-badge rarity-9">9</span></td><td class="value-cell">$250-300</td></tr>
+            <tr data-rarity="10" data-photo="teal-purpledark-eye-246"><td>246</td><td class="photo-cell"></td><td>Teal &amp; Purple Dark (Eye)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2000</td></tr>
+            <tr data-rarity="10" data-photo="deeptealblue-brass-247"><td>247</td><td class="photo-cell"></td><td>Deep Teal Blue &amp; Brass (Eye)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$2500</td></tr>
+            <tr data-rarity="7" data-photo="karsten-birthday-80th-1991-248"><td>248</td><td class="photo-cell"></td><td>Karsten Birthday 80th 1991</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$60-95</td></tr>
+            <tr data-rarity="7" data-photo="karsten-50th-anniversary-249"><td>249</td><td class="photo-cell"></td><td>Karsten 50th Anniversary</td><td><span class="rarity-badge rarity-7">7</span></td><td class="value-cell">$60-95</td></tr>
+            <tr data-rarity="8" data-photo="red-white-1995-christmas-ball-250"><td>250</td><td class="photo-cell"></td><td>Red/White 1995 Christmas Ball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$80-100</td></tr>
+            <tr data-rarity="8" data-photo="ping-zipg-white-1995-chistmas-ball-251"><td>251</td><td class="photo-cell"></td><td>Ping Zing White 1995 Christmas Ball</td><td><span class="rarity-badge rarity-8">8</span></td><td class="value-cell">$50-70</td></tr>
+            <tr data-rarity="10" data-photo="gold-olympic-252"><td>252</td><td class="photo-cell"></td><td>Gold Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$600</td></tr>
+            <tr data-rarity="10" data-photo="silver-olympic-253"><td>253</td><td class="photo-cell"></td><td>Silver Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1100</td></tr>
+            <tr data-rarity="10" data-photo="bronze-olympic-254"><td>254</td><td class="photo-cell"></td><td>Bronze Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1400</td></tr>
+            <tr data-rarity="10" data-photo="white-olympic-254F"><td>254F</td><td class="photo-cell"></td><td>White Olympic Ball</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$300</td></tr>
+            <tr data-rarity="10" data-photo="charcoal-gold-equator-proto-255"><td>255</td><td class="photo-cell"></td><td>Charcoal with Gold Equator Line (proto)</td><td><span class="rarity-badge rarity-10">10</span></td><td class="value-cell">$1000-$1100</td></tr>
           </tbody>
         </table>
       </div>
@@ -451,16 +452,16 @@
         <h2>Color Reference Photos</h2>
         <p>These photos show Ping golf balls arranged with their catalog numbers from the table above. Click any image to enlarge. Use these as a visual reference when identifying balls in your collection.</p>
         <div class="gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-bottom: 2rem;">
-          <div class="gallery-item" style="aspect-ratio: 4/3;" onclick="openLightbox(this)">
+          <div class="gallery-item" style="aspect-ratio: 4/3;">
             <img src="images/balls-2887.jpg" alt="Ping golf balls catalog numbers 1 through 21 arranged on towel with handwritten reference numbers" loading="lazy">
           </div>
-          <div class="gallery-item" style="aspect-ratio: 4/3;" onclick="openLightbox(this)">
+          <div class="gallery-item" style="aspect-ratio: 4/3;">
             <img src="images/balls-2888.jpg" alt="Ping golf balls catalog numbers in the 100s range showing two-tone color combinations with reference numbers" loading="lazy">
           </div>
-          <div class="gallery-item" style="aspect-ratio: 4/3;" onclick="openLightbox(this)">
+          <div class="gallery-item" style="aspect-ratio: 4/3;">
             <img src="images/balls-2889.jpg" alt="Ping golf balls catalog numbers in the 200s range showing rare color combinations with reference numbers" loading="lazy">
           </div>
-          <div class="gallery-item" style="aspect-ratio: 4/3;" onclick="openLightbox(this)">
+          <div class="gallery-item" style="aspect-ratio: 4/3;">
             <img src="images/balls-2890.jpg" alt="Additional Ping golf balls with catalog reference numbers showing various two-tone combinations" loading="lazy">
           </div>
         </div>
@@ -480,10 +481,10 @@
   </section>
 
   <!-- Lightbox -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">&times;</button>
-    <button class="lightbox-prev" onclick="navigateLightbox(event, -1)" aria-label="Previous">&lsaquo;</button>
-    <button class="lightbox-next" onclick="navigateLightbox(event, 1)" aria-label="Next">&rsaquo;</button>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+    <button type="button" class="lightbox-next" aria-label="Next photo">&rsaquo;</button>
     <img id="lightbox-img" src="" alt="">
   </div>
 
@@ -494,536 +495,8 @@
     </div>
   </footer>
 
-  <script>
-    (function() {
-      var searchInput = document.getElementById('searchInput');
-      var rarityFilter = document.getElementById('rarityFilter');
-      var table = document.getElementById('colorsTable');
-      var tbody = table.querySelector('tbody');
-      var rows = tbody.querySelectorAll('tr');
-      var resultCount = document.getElementById('resultCount');
-
-      function updateCount(visible) {
-        resultCount.textContent = 'Showing ' + visible + ' of ' + rows.length + ' color combinations';
-      }
-
-      function filterTable() {
-        var searchTerm = searchInput.value.toLowerCase().trim();
-        var rarityValue = rarityFilter.value;
-        var visible = 0;
-
-        for (var i = 0; i < rows.length; i++) {
-          var row = rows[i];
-          var colorCell = row.cells[2];
-          var colorText = colorCell.textContent.toLowerCase();
-          var rowRarity = row.getAttribute('data-rarity');
-
-          var matchesSearch = !searchTerm || colorText.indexOf(searchTerm) !== -1;
-          var matchesRarity = !rarityValue || rowRarity === rarityValue;
-
-          if (matchesSearch && matchesRarity) {
-            row.style.display = '';
-            visible++;
-          } else {
-            row.style.display = 'none';
-          }
-        }
-
-        updateCount(visible);
-      }
-
-      searchInput.addEventListener('input', filterTable);
-      rarityFilter.addEventListener('change', filterTable);
-
-      // Initialize count
-      updateCount(rows.length);
-
-      // Column sorting
-      var currentSort = { col: -1, asc: true };
-      var headers = table.querySelectorAll('th.sortable');
-
-      function parseCatalog(text) {
-        var match = text.match(/^(\d+)([A-Za-z]*)$/);
-        if (!match) return [9999, text];
-        return [parseInt(match[1], 10), match[2]];
-      }
-
-      function parseValue(text) {
-        // Extract first number from values like "$8-17", "$1,200-1,500", "$1000+", "$2,800"
-        var cleaned = text.replace(/[$,+]/g, '');
-        var match = cleaned.match(/(\d+)/);
-        return match ? parseInt(match[1], 10) : 0;
-      }
-
-      function getSortValue(row, colIndex, type) {
-        if (type === 'rarity') return parseInt(row.getAttribute('data-rarity'), 10) || 0;
-        var cell = row.cells[colIndex];
-        var text = cell.textContent.trim();
-        if (type === 'catalog') return parseCatalog(text);
-        if (type === 'value') return parseValue(text);
-        return text.toLowerCase();
-      }
-
-      function sortTable(colIndex, type) {
-        if (currentSort.col === colIndex) {
-          currentSort.asc = !currentSort.asc;
-        } else {
-          currentSort.col = colIndex;
-          currentSort.asc = true;
-        }
-
-        // Update arrow indicators
-        for (var h = 0; h < headers.length; h++) {
-          var arrow = headers[h].querySelector('.sort-arrow');
-          if (parseInt(headers[h].getAttribute('data-col'), 10) === colIndex) {
-            arrow.textContent = currentSort.asc ? ' \u25B2' : ' \u25BC';
-            headers[h].classList.add('sorted');
-          } else {
-            arrow.textContent = '';
-            headers[h].classList.remove('sorted');
-          }
-        }
-
-        var rowsArray = Array.prototype.slice.call(rows);
-        var dir = currentSort.asc ? 1 : -1;
-
-        rowsArray.sort(function(a, b) {
-          var va = getSortValue(a, colIndex, type);
-          var vb = getSortValue(b, colIndex, type);
-
-          if (type === 'catalog') {
-            // Compare numeric part first, then suffix
-            if (va[0] !== vb[0]) return (va[0] - vb[0]) * dir;
-            return va[1] < vb[1] ? -dir : va[1] > vb[1] ? dir : 0;
-          }
-          if (type === 'text') {
-            return va < vb ? -dir : va > vb ? dir : 0;
-          }
-          // numeric (rarity, value)
-          return (va - vb) * dir;
-        });
-
-        for (var i = 0; i < rowsArray.length; i++) {
-          tbody.appendChild(rowsArray[i]);
-        }
-
-        // Re-apply current filter
-        filterTable();
-      }
-
-      for (var h = 0; h < headers.length; h++) {
-        (function(header) {
-          header.addEventListener('click', function() {
-            var col = parseInt(header.getAttribute('data-col'), 10);
-            var type = header.getAttribute('data-type');
-            sortTable(col, type);
-          });
-        })(headers[h]);
-      }
-    })();
-  </script>
-
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const items = Array.from(document.querySelectorAll('.gallery-item'));
-    let currentIndex = -1;
-    let ballPhotoMode = false;
-
-    function openLightbox(el) {
-      ballPhotoMode = false;
-      currentIndex = items.indexOf(el);
-      const img = el.querySelector('img');
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      document.querySelector('.lightbox-prev').style.display = '';
-      document.querySelector('.lightbox-next').style.display = '';
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox(e) {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function navigateLightbox(e, dir) {
-      e.stopPropagation();
-      currentIndex = (currentIndex + dir + items.length) % items.length;
-      const img = items[currentIndex].querySelector('img');
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
-      if (e.key === 'ArrowLeft' && !ballPhotoMode) navigateLightbox(e, -1);
-      if (e.key === 'ArrowRight' && !ballPhotoMode) navigateLightbox(e, 1);
-    });
-  </script>
-
-  <script>
-    // Ball photo mapping: catalog number -> image filename stem
-    (function() {
-      var photoMap = {
-        '1': 'aqua-white-1',
-        '2': 'black-white-2',
-        '3': 'bluebaby-white-3',
-        '4': 'bluepale-white-4',
-        '5': 'bluemedium-white-5',
-        '5G': 'bluecarolina-white-5G',
-        '6': 'bluemoody-white-6',
-        '7': 'bluedark-white-7',
-        '8': 'blueuniversitypark-white-8',
-        '9': 'brown-white-9',
-        '9B': 'brownmedium-white-9B',
-        '10': 'copper-white-10',
-        '11': 'cream-white-11',
-        '12': 'gold-white-12',
-        '13': 'grey-white-13',
-        '14': 'green-white-14',
-        '15': 'greenmedium-white-15',
-        '16': 'gunmetal-white-16',
-        '17': 'lavender-white-17',
-        '18': 'lavenderpale-white-18',
-        '19': 'maroon-white-19',
-        '20': 'orangedark-white-20',
-        '21': 'orangemedium-white-21',
-        '22': 'orangepale-white-22',
-        '23': 'peach-white-23',
-        '24': 'pinkdark-white-24',
-        '25': 'pinkmedium-white-25',
-        '26': 'pinkpale-white-26',
-        '27': 'purpledark-white-27',
-        '27A': 'purple-white-27A',
-        '28': 'purpleplum-white-28',
-        '29': 'red-white-29',
-        '30': 'salmon-white-30',
-        '31': 'silver-white-31',
-        '32': 'teal-white-32',
-        '32C': 'white-transparent',
-        '33': 'yellow-white-33',
-        '34': 'yellowpale-white-34',
-        '36': 'yellowmustard-white-36',
-        '36A': 'rubyred-white',
-        '37': 'aqua-aquapale-37',
-        '38': 'aqua-black-38',
-        '39': 'aqua-bluemedium-39',
-        '39A': 'aqua-bluedark-39A',
-        '40': 'aqua-gold-40',
-        '41': 'aqua-greendark-41',
-        '42': 'aqua-lavender-42',
-        '43': 'aqua-orange-43',
-        '43B': 'aqua-orangemedium-43B',
-        '44': 'aqua-orangepale-44',
-        '45': 'aquadark-pinkbaby-45',
-        '45F': 'aqua-pinkbaby-45F',
-        '46': 'aqua-pinkdark-46',
-        '47': 'aquadark-pinkpale-47',
-        '47F': 'aqua-pinkpale-47F',
-        '48': 'aqua-purpledark-48',
-        '49': 'aqua-purpleplum-49',
-        '49E': 'aqua-red49E',
-        '50': 'aqua-silver-50',
-        '51': 'aqua-yellow-51',
-        '52': 'black-bluedark-52',
-        '53': 'black-bluemedium-53',
-        '53C': 'black-bluecaroline-53C',
-        '55': 'black-bluebaby-55',
-        '56': 'black-gold-56',
-        '57': 'black-green-57',
-        '58': 'black-lavender-58',
-        '59': 'black-orange-59',
-        '60': 'black-pinkdark-60',
-        '61': 'black-pinkpale-61',
-        '62': 'black-purpleplum-62',
-        '63': 'black-red-63',
-        '64': 'black-silver-64',
-        '65': 'black-yellow-65',
-        '66': 'black-yellowmustard-66',
-        '67': 'babyblue-pink-67',
-        '67C': 'bluebaby-bluemedium-67C',
-        '68': 'bluebaby-red-68',
-        '68A': 'babyblue-lavender-68A',
-        '69': 'bluebaby-yellow-69',
-        '71': 'bluedark-bluemedium-71',
-        '71A': 'bluedark-blue-71A',
-        '71C': 'bluedark-bluecarolina-71C',
-        '72': 'bluedark-gold-72',
-        '73': 'bluedark-lavender-73',
-        '74': 'bluedark-orange-74',
-        '74B': 'bluedark-orangemedium-74B',
-        '75': 'bluedark-pinkdark-75',
-        '76': 'bluedark-pinkmedium-76',
-        '76B': 'bluedark-pinkpale-76B',
-        '77': 'bluedark-purpleplum-77',
-        '78': 'bluedark-purpledark-78',
-        '79': 'bluedark-red-79',
-        '80': 'bluedark-silver-80',
-        '81': 'bluedark-teal-81',
-        '82': 'bluedark-yellow-82',
-        '83': 'bluedark-yellowmustard-83',
-        '83B': 'bluemichigam-maize-83B',
-        '84': 'bluemedium-gold-84',
-        '85': 'bluemedium-lavender-85',
-        '85E': 'bluecarolina-lavender-85E',
-        '86': 'bluemedium-orange-86',
-        '86E': 'bluecarolina-orange-86E',
-        '87': 'bluemedium-pinkdark-87',
-        '87E': 'bluecarolina-pinkdark-87E',
-        '88': 'bluemedium-pinkmedium-88',
-        '88E': 'bluemedium-pinkpale-88E',
-        '89': 'bluemedium-red-89',
-        '89E': 'bluecarolina-red-89E',
-        '90': 'bluemedium-silver-90',
-        '91': 'bluemedium-yellow-91',
-        '91A': 'blumedium-blue-91A',
-        '91E': 'bluecarolina-yellow-91E',
-        '92': 'bluepale-lavender-92',
-        '93': 'bluepale-yellow-93',
-        '94': 'bluepale-pink-94',
-        '94E': 'bluepale-pinkmedium-94E',
-        '95': 'bluepale-pinkpale-95',
-        '96B': 'brown-caramel96B',
-        '96': 'bluepale-red-96',
-        '96C': 'brownmedium-caramel-96C',
-        '97': 'brown-orange-97',
-        '97B': 'brownmedium-orange-97B',
-        '98': 'brown-yellow-98',
-        '99': 'brownmedium-mustard-99',
-        '99B': 'crimsondark-silver-99B',
-        '101': 'gold-green-101',
-        '101G': 'gold-gold-101G',
-        '102': 'gold-lavender-102',
-        '103': 'gold-pink-103',
-        '103A': 'gold-pinkpale-103A',
-        '104': 'gold-purpledark-104',
-        '105': 'gold-purpleplum-105',
-        '106': 'gold-silver-106',
-        '107': 'gold-teal-107',
-        '108': 'gold-yellow-108',
-        '109': 'grey-pink-109',
-        '110': 'grey-yellow-110',
-        '111': 'grey-aqua-111',
-        '112': 'greendark-bluedark-112',
-        '112F': 'greendark-bluepale-112F',
-        '113': 'greendark-lavender-113',
-        '114': 'greendark-orange-114',
-        '114B': 'greendark-orangemedium-114B',
-        '114C': 'greendark-mustard-114C',
-        '115': 'greendark-red-115',
-        '116': 'greendark-yellow-116',
-        '117': 'greendark-pinkdark-117',
-        '118': 'greendark-pinkpale-118',
-        '119': 'greendark-purpledark-119',
-        '120': 'greendark-purpleplum-120',
-        '121': 'greendark-silver-121',
-        '122': 'greendark-teal-122',
-        '123': 'greendark-tan',
-        '124': 'greenmedium-pinkdark-124',
-        '125': 'greenmedium-pinkpale-125',
-        '126': 'greenmedium-yellow-126',
-        '125D': 'greenmedium-pinkmedium-125D',
-        '127': 'greenlime-peach',
-        '128': 'greenlime-yellow-128',
-        '129': 'lavender-orange-129',
-        '129B': 'lavender-orangemedium-129B',
-        '129E': 'lavenderpale-orange-129E',
-        '130': 'lavender-pinkdark-130',
-        '131': 'lavender-pinkpale-131',
-        '132': 'lavender-yellow-132',
-        '132E': 'lavenderpale-yellow-132E',
-        '132F': 'lavenderpale-yellowpale-132F',
-        '133': 'lavender-red-133',
-        '134': 'lavender-silver-134',
-        '135': 'lavender-teal-135',
-        '137': 'maroon-yellow-137',
-        '138': 'maroon-yellowmustard-138',
-        '139': 'maroon-silver-139',
-        '140': 'olive-yellow-140',
-        '141': 'orangedark-orangemedium-141',
-        '142': 'orangedark-pink-142',
-        '143': 'orangemedium-gold-143',
-        '144': 'orangemedium-orangepale-144',
-        '145': 'orangemedium-pink-145',
-        '146': 'orangemedium-red-146',
-        '147': 'orangemedium-purpledark-147',
-        '147A': 'orangemedium-plum-147A',
-        '148': 'orangemedium-teal-148',
-        '149': 'orangemedium-transparent',
-        '150': 'orangemedium-yellow-150',
-        '152': 'pinkdark-mauve-152',
-        '153F': 'pinkdark-pinkpale-153F',
-        '154': 'pinkdark-purpledark-154',
-        '154F': 'pinkdark-purple-154F',
-        '155': 'pinkdark-purpleplum-155',
-        '156': 'pinkdark-red-156',
-        '157': 'pinkdark-silver-157',
-        '158': 'pinkdark-teal-158',
-        '159': 'pinkdark-yellow-159',
-        '159F': 'pinkdark-yellowpale-159F',
-        '160': 'pinkpale-silver-160',
-        '161': 'pinkpale-yellow-161',
-        '162': 'purpledark-black-162',
-        '162B': 'purpledark-teal-162B',
-        '162G': 'purpledark-bluecarolina-162G',
-        '163': 'purpledark-red-163',
-        '164': 'purpledark-silver-164',
-        '165': 'purpledark-yellowmustard-165',
-        '165A': 'purple-yellowmustard-165A',
-        '166': 'purpledark-yellow-166',
-        '166A': 'purple-yellow-166A',
-        '167': 'purpleplum-silver-167',
-        '167D': 'purpleplub-bluemedium-167D',
-        '168': 'tan-plum',
-        '168D': 'purpleplum-purpledark-168D',
-        '169': 'purpleplum-yellow',
-        '169A': 'purpleplum-pinkpale-169A',
-        '169D': 'purpleplum-lavender-169D',
-        '170': 'red-gold-170',
-        '171': 'red-silver-171',
-        '172': 'red-red-172',
-        '173': 'red-teal-173',
-        '174': 'red-yellow-174',
-        '175': 'reddark-redmedium-175',
-        '176': 'silver-yellow-176',
-        '176B': 'silver-bluepale-176B',
-        '177': 'teal-black-177',
-        '178': 'teal-yellow-178',
-        '178A': 'yellow-yellowpale-178A',
-        '179': 'solid-aqua-179',
-        '180': 'solid-baby-blue-180',
-        '181': 'solid-blue-dark-181',
-        '182': 'solid-blue-medium-182',
-        '182E': 'solid-blue-caroline-182E',
-        '183': 'solid-blue-pale-183',
-        '184': 'solid-black-184',
-        '185': 'solid-bronze-185',
-        '186': 'solid-copper-186',
-        '187': 'solid-green-dark-187',
-        '187A': 'solid-green-medium-187A',
-        '188': 'solid-gold-188',
-        '189': 'solid-lavender-189',
-        '190': 'solid-lavender-pale-190',
-        '190C': 'solid-mustard-190C',
-        '190F': 'solid-maroon-190F',
-        '191': 'solid-pink-dark-191',
-        '192': 'solid-pink-medium-192',
-        '193': 'solid-pink-pale-193',
-        '194': 'solid-orange-194',
-        '194C': 'solid-orange-medium-194C',
-        '195': 'solid-orange-optic-195',
-        '196': 'solid-peach-196',
-        '197': 'solid-pearl-197',
-        '197E': 'unfinishedpearl-197E',
-        '198': 'solid-salmon-198',
-        '199': 'solid-purpledark-199',
-        '199B': 'solid-purple-199B',
-        '200': 'solid-purple-plum-200',
-        '201': 'solid-red-201',
-        '202': 'solid-silver-202',
-        '203': 'solid-teal-203',
-        '203A': 'solid-aqua-pale-203A',
-        '204': 'solid-yellow-204',
-        '204D': 'solidyellowpale-204D',
-        '205': 'solid-yello-optic-205',
-        '206': 'range-ball-various-colors-206',
-        '207': 'range-ball-prototype-207',
-        '207E': 'ping-promo-prototype-207E',
-        '208': 'basketball-generic-208',
-        '209': 'basketball-jordan-209',
-        '210': 'solid-white-karsten-I-II-III-210',
-        '210E': 'solid-mustard-karsten-I-210E',
-        '211': 'solid-yellow-karsten-III-211',
-        '212': 'test-ball-various-212',
-        '212G': 'ping-print-test-ball-212G',
-        '213': 'baseball-213',
-        '214': 'eightball-214',
-        '215': 'globe-unmarked-215',
-        '216': '1st-gen-eye2-from-roman-numeral-eye-216',
-        '217': 'zing-all-white-217',
-        '217A': 'eye-2-all-white-217A',
-        '218': 'solid-yellow-CT374-218',
-        '219': 'solid-orange-CT374-219',
-        '220': 'crenelpingdark-white',
-        '220C': 'crenelred-white',
-        '221': 'crenelyellow-orange',
-        '222': 'CrenelYellow-White-222',
-        '222A': 'crenel-mustard-shaded-222A',
-        '223': 'unfinished-crenel-ball-223',
-        '223B': 'silver-mustard-223B',
-        '224': 'camo-swirl-proto-224',
-        '225': 'orange-yellow-swirl-proto',
-        '226': 'pinkish-red-226',
-        '227': 'crystal-light-pink-227',
-        '228': 'crystal-light-blue-228',
-        '229': 'crystal-off-white-229',
-        '230': 'crystal-raspberry-proto-230',
-        '231': 'crystal-purple-proto-231',
-        '232': 'beachball-232',
-        '233': 'red-white-santa-233',
-        '233E': 'white-eye-santa-233E',
-        '233F': 'blue-white-santa-233F',
-        '233G': 'green-white-santa-233G',
-        '234': 'black-white-celebrity-ball-234',
-        '235': 'A-Solheim-test-ball-various-235',
-        '236': 'ping-nike-various-colors-236',
-        '237': 'ping-nike-half-brown-colors-237',
-        '238': 'karsten-bw-ambassador-1997-238',
-        '239D': 'bluewhite-penn-state-239D',
-        '240': 'pink-floyd-solid-yellow-240',
-        '241': 'pink-floyd-solid-pink-241',
-        '242': 'McDonalds-redyellow-242',
-        '243': 'teal-white-eye-243',
-        '244': 'teal-pink-eye-244',
-        '245': 'teal-lavender-eye-245',
-        '246': 'teal-purpledark-eye-246',
-        '247': 'deeptealblue-brass-247',
-        '248': 'karsten-birthday-80th-1991-248',
-        '249': 'karsten-50th-anniversary-249',
-        '250': 'red-white-1995-christmas-ball-250',
-        '251': 'ping-zipg-white-1995-chistmas-ball-251',
-        '252': 'gold-olympic-252',
-        '253': 'silver-olympic-253',
-        '254': 'bronze-olympic-254',
-        '254F': 'white-olympic-254F',
-        '255': 'charcoal-gold-equator-proto-255'
-      };
-
-      var rows = document.querySelectorAll('#colorsTable tbody tr');
-
-      for (var i = 0; i < rows.length; i++) {
-        var row = rows[i];
-        var catalogNum = row.cells[0].textContent.trim();
-        var photoCell = row.cells[1]; // The pre-existing photo-cell
-
-        if (photoMap[catalogNum]) {
-          var stem = photoMap[catalogNum];
-          var thumb = 'ballimages/cropped/' + stem + '-thumb.webp';
-          var large = 'ballimages/cropped/' + stem + '.webp';
-          var colorName = row.cells[2].textContent;
-          photoCell.innerHTML = '<a href="' + large + '" class="ball-photo-link" onclick="openBallPhoto(event, this)"><img src="' + thumb + '" alt="' + colorName + '" width="40" height="40" loading="lazy" class="ball-thumb"></a>';
-        }
-      }
-
-      // Open ball photo in lightbox
-      window.openBallPhoto = function(e, el) {
-        e.preventDefault();
-        ballPhotoMode = true;
-        var lb = document.getElementById('lightbox');
-        var lbImg = document.getElementById('lightbox-img');
-        lbImg.src = el.href;
-        lbImg.alt = el.querySelector('img').alt;
-        document.querySelector('.lightbox-prev').style.display = 'none';
-        document.querySelector('.lightbox-next').style.display = 'none';
-        lb.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      };
-    })();
-  </script>
+  <script src="site.js"></script>
+  <script src="colors.js"></script>
 
 </body>
 </html>

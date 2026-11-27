@@ -39,10 +39,10 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Ping<span>balls</span>.com</a>
-      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="colors.html">Colors &amp; Values</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -65,7 +65,7 @@
     <div class="content">
       <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2.5rem; display: flex; gap: 2rem; align-items: start; flex-wrap: wrap;">
         <div style="flex: 0 0 320px; max-width: 100%;">
-          <div class="gallery-item" onclick="openLightbox(this)">
+          <div class="gallery-item">
             <img src="rareballs.jpg" alt="Rare rejected Ping golf balls from factory tours showing unusual color combinations in egg carton trays" style="width: 100%; border-radius: 10px; border: 2px solid var(--border); cursor: pointer;">
           </div>
         </div>
@@ -99,10 +99,10 @@
   </div>
 
   <!-- Lightbox -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">&times;</button>
-    <button class="lightbox-prev" onclick="navigateLightbox(event, -1)" aria-label="Previous">&lsaquo;</button>
-    <button class="lightbox-next" onclick="navigateLightbox(event, 1)" aria-label="Next">&rsaquo;</button>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+    <button type="button" class="lightbox-next" aria-label="Next photo">&rsaquo;</button>
     <img id="lightbox-img" src="" alt="">
   </div>
 
@@ -113,43 +113,8 @@
     </div>
   </footer>
 
-<script>
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const items = Array.from(document.querySelectorAll('.gallery-item'));
-  let currentIndex = -1;
 
-  function openLightbox(el) {
-    currentIndex = items.indexOf(el);
-    const img = el.querySelector('img');
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox(e) {
-    if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-
-  function navigateLightbox(e, dir) {
-    e.stopPropagation();
-    currentIndex = (currentIndex + dir + items.length) % items.length;
-    const img = items[currentIndex].querySelector('img');
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-  }
-
-  document.addEventListener('keydown', function(e) {
-    if (!lightbox.classList.contains('active')) return;
-    if (e.key === 'Escape') { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
-    if (e.key === 'ArrowLeft') navigateLightbox(e, -1);
-    if (e.key === 'ArrowRight') navigateLightbox(e, 1);
-  });
-</script>
+  <script src="site.js"></script>
 
 </body>
 </html>
